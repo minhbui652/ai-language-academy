@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "update_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_pack_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lesson_order": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    },
+    "time_budget_minutes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "language_focus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "production": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "assessment": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "review",
+        "input",
+        "language_focus",
+        "production",
+        "assessment"
+      ]
+    },
+    "new_items_cap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "required": [
+    "schema_version",
+    "update_id",
+    "source_report_id",
+    "base_pack_version",
+    "language_id",
+    "rationale",
+    "lesson_order",
+    "time_budget_minutes",
+    "new_items_cap"
+  ]
+}

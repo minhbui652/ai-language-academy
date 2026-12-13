@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-03",
+  "goal_vi": "Giới thiệu bản thân",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "me-llamo",
+      "target": "Me llamo",
+      "meaning_vi": "Tôi tên là",
+      "english_bridge": "My name is",
+      "pronunciation": {
+        "ipa": "/me ˈʝamo/",
+        "locale": "es-MX",
+        "note_vi": "Ll thường đọc như âm y phụ âm trong giọng Mexico."
+      }
+    },
+    {
+      "id": "como-te-llamas",
+      "target": "¿Cómo te llamas?",
+      "meaning_vi": "Bạn tên gì?",
+      "english_bridge": "What is your name?",
+      "pronunciation": {
+        "ipa": "/ˈkomo te ˈʝamas/",
+        "locale": "es-MX",
+        "note_vi": "Cách hỏi thân mật."
+      }
+    },
+    {
+      "id": "soy-de",
+      "target": "Soy de",
+      "meaning_vi": "Tôi đến từ",
+      "english_bridge": "I am from",
+      "pronunciation": {
+        "ipa": "/soj de/",
+        "locale": "es-MX",
+        "note_vi": "Soy có một âm tiết."
+      }
+    },
+    {
+      "id": "de-donde-eres",
+      "target": "¿De dónde eres?",
+      "meaning_vi": "Bạn đến từ đâu?",
+      "english_bridge": "Where are you from?",
+      "pronunciation": {
+        "ipa": "/de ˈdonde ˈeɾes/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu của dónde và eres."
+      }
+    },
+    {
+      "id": "mucho-gusto",
+      "target": "Mucho gusto",
+      "meaning_vi": "Rất vui được gặp bạn",
+      "english_bridge": "Nice to meet you",
+      "pronunciation": {
+        "ipa": "/ˈmutʃo ˈɡusto/",
+        "locale": "es-MX",
+        "note_vi": "Ch là một âm tắc-xát."
+      }
+    },
+    {
+      "id": "buenos-dias",
+      "target": "Buenos días",
+      "meaning_vi": "Chào buổi sáng",
+      "english_bridge": "Good morning",
+      "pronunciation": {
+        "ipa": "/ˈbwenos ˈdias/",
+        "locale": "es-MX",
+        "note_vi": "Días có hai âm tiết."
+      }
+    },
+    {
+      "id": "como-estas",
+      "target": "¿Cómo estás?",
+      "meaning_vi": "Bạn khỏe không?",
+      "english_bridge": "How are you?",
+      "pronunciation": {
+        "ipa": "/ˈkomo esˈtas/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu cómo và âm cuối estás."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-03-q01",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "buenos-dias"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Chào buổi sáng",
+      "accepted_answers": [
+        "Buenos días"
+      ],
+      "feedback_vi": "Buenos días — Chào buổi sáng",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "como-estas"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn khỏe không?",
+      "accepted_answers": [
+        "¿Cómo estás?"
+      ],
+      "feedback_vi": "¿Cómo estás? — Bạn khỏe không?",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "me-llamo"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Me llamo",
+      "accepted_answers": [
+        "Tôi tên là"
+      ],
+      "feedback_vi": "Tôi tên là",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-llamo"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi tên là",
+      "accepted_answers": [
+        "Me llamo"
+      ],
+      "feedback_vi": "Me llamo — Tôi tên là",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "como-te-llamas"
+      ],
+      "prompt_vi": "Chọn nghĩa của: ¿Cómo te llamas?",
+      "accepted_answers": [
+        "Bạn tên gì?"
+      ],
+      "feedback_vi": "Bạn tên gì?",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "como-te-llamas"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn tên gì?",
+      "accepted_answers": [
+        "¿Cómo te llamas?"
+      ],
+      "feedback_vi": "¿Cómo te llamas? — Bạn tên gì?",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "soy-de"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Soy de",
+      "accepted_answers": [
+        "Tôi đến từ"
+      ],
+      "feedback_vi": "Tôi đến từ",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "soy-de"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi đến từ",
+      "accepted_answers": [
+        "Soy de"
+      ],
+      "feedback_vi": "Soy de — Tôi đến từ",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q09",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "de-donde-eres"
+      ],
+      "prompt_vi": "Chọn nghĩa của: ¿De dónde eres?",
+      "accepted_answers": [
+        "Bạn đến từ đâu?"
+      ],
+      "feedback_vi": "Bạn đến từ đâu?",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q10",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "de-donde-eres"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn đến từ đâu?",
+      "accepted_answers": [
+        "¿De dónde eres?"
+      ],
+      "feedback_vi": "¿De dónde eres? — Bạn đến từ đâu?",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q11",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "mucho-gusto"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Mucho gusto",
+      "accepted_answers": [
+        "Rất vui được gặp bạn"
+      ],
+      "feedback_vi": "Rất vui được gặp bạn",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q12",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "mucho-gusto"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Rất vui được gặp bạn",
+      "accepted_answers": [
+        "Mucho gusto"
+      ],
+      "feedback_vi": "Mucho gusto — Rất vui được gặp bạn",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q13",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-llamo"
+      ],
+      "prompt_vi": "Giới thiệu: Tôi tên là Alex.",
+      "accepted_answers": [
+        "Me llamo Alex",
+        "Mi nombre es Alex",
+        "Soy Alex"
+      ],
+      "feedback_vi": "Một cách trả lời: Me llamo Alex. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    },
+    {
+      "id": "es-03-q14",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "soy-de"
+      ],
+      "prompt_vi": "Tôi đến từ Việt Nam.",
+      "accepted_answers": [
+        "Soy de Vietnam",
+        "Yo soy de Vietnam"
+      ],
+      "feedback_vi": "Một cách trả lời: Soy de Vietnam. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}

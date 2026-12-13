@@ -1,0 +1,183 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-01",
+  "goal_vi": "Chào và cảm ơn",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "hola",
+      "target": "Hola",
+      "meaning_vi": "Xin chào",
+      "english_bridge": "Hello",
+      "pronunciation": {
+        "ipa": "/ˈola/",
+        "locale": "es-MX",
+        "note_vi": "H câm; nhấn âm đầu."
+      }
+    },
+    {
+      "id": "gracias",
+      "target": "Gracias",
+      "meaning_vi": "Cảm ơn",
+      "english_bridge": "Thank you",
+      "pronunciation": {
+        "ipa": "/ˈɡɾasjas/",
+        "locale": "es-MX",
+        "note_vi": "C trước i đọc như s ở Mexico."
+      }
+    },
+    {
+      "id": "por-favor",
+      "target": "Por favor",
+      "meaning_vi": "Làm ơn",
+      "english_bridge": "Please",
+      "pronunciation": {
+        "ipa": "/poɾ faˈboɾ/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm cuối của favor."
+      }
+    },
+    {
+      "id": "adios",
+      "target": "Adiós",
+      "meaning_vi": "Tạm biệt",
+      "english_bridge": "Goodbye",
+      "pronunciation": {
+        "ipa": "/aˈdjos/",
+        "locale": "es-MX",
+        "note_vi": "Dấu sắc chỉ trọng âm."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-01-q01",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "hola"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Hola",
+      "accepted_answers": [
+        "Xin chào"
+      ],
+      "feedback_vi": "Xin chào",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "hola"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Xin chào",
+      "accepted_answers": [
+        "Hola"
+      ],
+      "feedback_vi": "Hola — Xin chào",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "gracias"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Gracias",
+      "accepted_answers": [
+        "Cảm ơn"
+      ],
+      "feedback_vi": "Cảm ơn",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "gracias"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Cảm ơn",
+      "accepted_answers": [
+        "Gracias"
+      ],
+      "feedback_vi": "Gracias — Cảm ơn",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "por-favor"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Por favor",
+      "accepted_answers": [
+        "Làm ơn"
+      ],
+      "feedback_vi": "Làm ơn",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "por-favor"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Làm ơn",
+      "accepted_answers": [
+        "Por favor"
+      ],
+      "feedback_vi": "Por favor — Làm ơn",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "adios"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Adiós",
+      "accepted_answers": [
+        "Tạm biệt"
+      ],
+      "feedback_vi": "Tạm biệt",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "adios"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tạm biệt",
+      "accepted_answers": [
+        "Adiós"
+      ],
+      "feedback_vi": "Adiós — Tạm biệt",
+      "media_id": null
+    },
+    {
+      "id": "es-01-q09",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "gracias"
+      ],
+      "prompt_vi": "Khi muốn cảm ơn, m nói gì?",
+      "accepted_answers": [
+        "Gracias",
+        "Muchas gracias"
+      ],
+      "feedback_vi": "Một cách trả lời: Gracias. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}

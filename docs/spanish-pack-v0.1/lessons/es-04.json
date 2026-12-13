@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-04",
+  "goal_vi": "Gọi đồ uống",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "quiero",
+      "target": "Quiero",
+      "meaning_vi": "Tôi muốn",
+      "english_bridge": "I want",
+      "pronunciation": {
+        "ipa": "/ˈkjeɾo/",
+        "locale": "es-MX",
+        "note_vi": "U không phát âm trong qui."
+      }
+    },
+    {
+      "id": "agua",
+      "target": "Agua",
+      "meaning_vi": "Nước",
+      "english_bridge": "Water",
+      "pronunciation": {
+        "ipa": "/ˈaɡwa/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu."
+      }
+    },
+    {
+      "id": "cafe",
+      "target": "Café",
+      "meaning_vi": "Cà phê",
+      "english_bridge": "Coffee",
+      "pronunciation": {
+        "ipa": "/kaˈfe/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm cuối."
+      }
+    },
+    {
+      "id": "beber",
+      "target": "Beber",
+      "meaning_vi": "Uống",
+      "english_bridge": "To drink",
+      "pronunciation": {
+        "ipa": "/beˈbeɾ/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm cuối."
+      }
+    },
+    {
+      "id": "necesito",
+      "target": "Necesito",
+      "meaning_vi": "Tôi cần",
+      "english_bridge": "I need",
+      "pronunciation": {
+        "ipa": "/neseˈsito/",
+        "locale": "es-MX",
+        "note_vi": "C trước e đọc như s ở Mexico."
+      }
+    },
+    {
+      "id": "me-llamo",
+      "target": "Me llamo",
+      "meaning_vi": "Tôi tên là",
+      "english_bridge": "My name is",
+      "pronunciation": {
+        "ipa": "/me ˈʝamo/",
+        "locale": "es-MX",
+        "note_vi": "Ll thường đọc như âm y phụ âm trong giọng Mexico."
+      }
+    },
+    {
+      "id": "como-te-llamas",
+      "target": "¿Cómo te llamas?",
+      "meaning_vi": "Bạn tên gì?",
+      "english_bridge": "What is your name?",
+      "pronunciation": {
+        "ipa": "/ˈkomo te ˈʝamas/",
+        "locale": "es-MX",
+        "note_vi": "Cách hỏi thân mật."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-04-q01",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-llamo"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi tên là",
+      "accepted_answers": [
+        "Me llamo"
+      ],
+      "feedback_vi": "Me llamo — Tôi tên là",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "como-te-llamas"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn tên gì?",
+      "accepted_answers": [
+        "¿Cómo te llamas?"
+      ],
+      "feedback_vi": "¿Cómo te llamas? — Bạn tên gì?",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "quiero"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Quiero",
+      "accepted_answers": [
+        "Tôi muốn"
+      ],
+      "feedback_vi": "Tôi muốn",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "quiero"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi muốn",
+      "accepted_answers": [
+        "Quiero"
+      ],
+      "feedback_vi": "Quiero — Tôi muốn",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "agua"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Agua",
+      "accepted_answers": [
+        "Nước"
+      ],
+      "feedback_vi": "Nước",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "agua"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Nước",
+      "accepted_answers": [
+        "Agua"
+      ],
+      "feedback_vi": "Agua — Nước",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "cafe"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Café",
+      "accepted_answers": [
+        "Cà phê"
+      ],
+      "feedback_vi": "Cà phê",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "cafe"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Cà phê",
+      "accepted_answers": [
+        "Café"
+      ],
+      "feedback_vi": "Café — Cà phê",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q09",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "beber"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Beber",
+      "accepted_answers": [
+        "Uống"
+      ],
+      "feedback_vi": "Uống",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q10",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "beber"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Uống",
+      "accepted_answers": [
+        "Beber"
+      ],
+      "feedback_vi": "Beber — Uống",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q11",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "necesito"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Necesito",
+      "accepted_answers": [
+        "Tôi cần"
+      ],
+      "feedback_vi": "Tôi cần",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q12",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "necesito"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi cần",
+      "accepted_answers": [
+        "Necesito"
+      ],
+      "feedback_vi": "Necesito — Tôi cần",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q13",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "quiero",
+        "beber",
+        "agua"
+      ],
+      "prompt_vi": "Tôi muốn uống nước.",
+      "accepted_answers": [
+        "Quiero beber agua",
+        "Yo quiero beber agua",
+        "Quiero tomar agua"
+      ],
+      "feedback_vi": "Một cách trả lời: Quiero beber agua. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    },
+    {
+      "id": "es-04-q14",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "necesito",
+        "cafe"
+      ],
+      "prompt_vi": "Tôi cần cà phê.",
+      "accepted_answers": [
+        "Necesito café",
+        "Yo necesito café",
+        "Necesito un café"
+      ],
+      "feedback_vi": "Một cách trả lời: Necesito café. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}
