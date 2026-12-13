@@ -1,0 +1,1 @@
+Mozilla PDF.js, upstream npm distribution [pdfjs-dist 5.4.624](https://www.npmjs.com/package/pdfjs-dist/v/5.4.624). Unmodified legacy browser and worker minified modules, WebAssembly codecs, standard fonts and their license notices. See LICENSE (Apache 2.0) and the bundled third-party license files. Loaded locally when a reader is opened.

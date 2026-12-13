@@ -9,9 +9,10 @@ ROOT=Path(__file__).resolve().parents[1]
 site = TemporaryDirectory()
 project = Path(site.name) / 'ai-language-academy'
 project.mkdir()
-for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', 'backup.js', 'transfer.js', 'drive.js', 'drive-setup.html', '.nojekyll'):
+for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', 'reader.js', 'catalogue.js', 'backup.js', 'transfer.js', 'drive.js', 'drive-setup.html', '.nojekyll'):
     shutil.copyfile(ROOT / name, project / name)
-shutil.copytree(ROOT / 'data', project / 'data')
+for folder in ('data','books','vendor'):
+    shutil.copytree(ROOT / folder, project / folder)
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=site.name))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 try:
@@ -111,6 +112,8 @@ try:
   transfer_test(browser,page.url)
   from drive_test import drive_test
   drive_test(browser,page.url)
+  from reader_test import reader_test
+  reader_test(browser,page.url,page.viewport_size["width"])
   browser.close()
 finally:
  server.shutdown();server.server_close();site.cleanup()

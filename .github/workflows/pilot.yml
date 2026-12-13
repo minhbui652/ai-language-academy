@@ -7,6 +7,11 @@ permissions:
 jobs:
   pilot:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        width: [360, 390]
+    env:
+      WIDTH: ${{ matrix.width }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -23,8 +28,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - run: |
           npm test
+          sha256sum -c books/fsi/SHA256SUMS
           for file in *.js; do node --check "$file"; done
           python docs/design-v1.1/validate.py
           python tests/pack_test.py
-          WIDTH=360 python tests/browser_test.py
-          WIDTH=390 python tests/browser_test.py
+          python tests/browser_test.py

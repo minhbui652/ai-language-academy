@@ -1,3 +1,5 @@
+import {library,mountReader} from './reader.js';
+import {remember} from './catalogue.js';
 import {setupDrive} from './drive.js';
 import {validateBackup} from './backup.js';
 import {id,grade,newState,reviewNext,dueKeys,metrics,report,validateUpdate} from './engine.js';
@@ -8,7 +10,26 @@ const b=(label,action,cl='')=>`<button type="button" data-act="${esc(action)}" c
 const label={recognition:'Nhận biết',recall:'Tự nhớ',production:'Tự đặt câu',listening:'Nghe hiểu',delayed_recall:'Nhớ sau ≥7 ngày',speaking_self_report:'Nói (tự đánh giá)'};
 let pack,knowledge,lessons,ext,state,screen='home',busy=false,questionStart=0,reviewKey=null,reviewFlip=false,voices=[],voicePref='',rate=.9,utterance,pendingUpdate=null,storageOK=false;
 const notice=t=>$('notice').textContent=t;const get=async p=>{const r=await fetch('./data/'+p);if(!r.ok)throw Error('Không tải được '+p);return r.json()};
-function render(html){view.innerHTML=html;document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===screen);x.setAttribute('aria-current',x.dataset.nav===screen?'page':'false')});}
+let closeBook;
+function showLibrary(){
+  screen='library';
+  render(library(state.reading));
+  window.scrollTo(0,0);
+}
+function readBook(arg){
+  const [volume,page]=arg.split(',').map(Number);
+  screen='library';
+  render('');
+  window.scrollTo(0,0);
+  closeBook=mountReader(view,volume,page,async (v,n)=>{
+    if (busy) return false;
+    busy=true;
+    try {
+      return await persist({...state,reading:remember(state.reading,v,n)});
+    } finally { busy=false; }
+  });
+}
+function render(html){closeBook?.();closeBook=null;view.innerHTML=html;document.querySelectorAll('[data-nav]').forEach(x=>{x.classList.toggle('active',x.dataset.nav===screen);x.setAttribute('aria-current',x.dataset.nav===screen?'page':'false')});}
 // Roll back failed writes without advancing the UI or clearing typed input.
 let committed;
 async function persist(candidate = state) {
@@ -86,7 +107,7 @@ const drive = setupDrive({
   empty: s => JSON.stringify(s) === JSON.stringify(newState(pack.lesson_ids)),
   available: () => !!state && storageOK && !busy,
   status:driveStatus,
-  describe:s => Object.keys(s.done).length+' bài, '+s.attempts.length+' lượt'+
+  describe:s => (s.reading?.recent.length?'Tập '+s.reading.recent[0].volume+' tr. '+s.reading.recent[0].page+' · ':'')+Object.keys(s.done).length+' bài, '+s.attempts.length+' lượt'+
     (s.active?' · '+lessons[s.active.lessonId].goal_vi:'')+
     (s.attempts.length?' · '+new Date(s.attempts.at(-1).occurred_at).toLocaleString('vi-VN'):''),
   apply:async candidate => {
@@ -96,7 +117,8 @@ const drive = setupDrive({
       await replaceFromDevice(state,candidate);
       state = candidate;
       committed = structuredClone(state);
-      if (screen === 'coach') coach();
+      if (screen === 'library') showLibrary();
+      else if (screen === 'coach') coach();
       else home();
       notice('Đã tải tiến độ từ Google Drive.');
       return true;
@@ -147,7 +169,7 @@ const devicePanel = () => `<div class="card">
 
 async function receiveState(candidate) {
   if (!storageOK) throw Error('Chưa mở được bộ nhớ. Hãy tải lại trang.');
-  const summary = s => Object.keys(s.done).length+' bài hoàn thành, '+s.attempts.length+' lượt, '+
+  const summary = s => (s.reading?.recent.length?'Tập '+s.reading.recent[0].volume+' tr. '+s.reading.recent[0].page+' · ':'')+Object.keys(s.done).length+' bài hoàn thành, '+s.attempts.length+' lượt, '+
     (s.active ? 'đang học '+lessons[s.active.lessonId].goal_vi : 'không có bài dở');
   if (JSON.stringify(candidate) === JSON.stringify(state)) {
     notice('Hai bản tiến độ giống nhau.');
@@ -222,7 +244,7 @@ if(confirm('Thay thế tiến độ hiện tại?')){
   notice('Đã khôi phục bản sao lưu.');
 }
 });}
-document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(key==='drive-prepare'){
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach,library:showLibrary})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(key==='book')readBook(arg);else if(key==='library')showLibrary();else if(key==='drive-prepare'){
   if(!storageOK)throw Error('Cần mở được bộ nhớ trên máy trước khi kết nối.');
   await drive.prepare($('drive-client').value.trim());
 }
@@ -230,9 +252,10 @@ else if(key==='drive-connect')drive.connect();
 else if(key==='drive-stop')drive.disconnect();
 else if(key==='drive-now'){setTimeout(drive.now,0);}
 else if(['recover','send','receive','copy','paste'].includes(key))await deviceAction(key);else if(key==='say')speak(arg);else if(key==='speed'){rate=+arg;notice('Tốc độ '+arg+'×')}else if(key==='home')home();else if(key==='start')await start(arg);else if(key==='resume')resume();else if(key==='begin'){state.active.stage='quiz';await persist();quiz()}else if(key==='answer')await submit(arg);else if(key==='check')await submit($('answer')?.value??'');else if(key==='skip')await submit('',true);else if(key==='char'){const f=$('answer');f.setRangeText(arg,f.selectionStart,f.selectionEnd,'end');f.focus()}else if(key==='next')await next();else if(key==='ungrade'){const a=state.active,f=a.feedback,x=state.attempts.find(x=>x.attempt_id===f.attemptId);x.outcome='ungraded';f.outcome='ungraded';if(f.reviewKey){if(f.previousReview)state.reviews[f.reviewKey]=f.previousReview;else delete state.reviews[f.reviewKey]}await persist();quiz()}else if(key==='finish')await finish(arg);else if(key==='review')review();else if(key==='flip'){reviewFlip=true;reviewCard()}else if(key==='rate')await rateReview(arg==='yes');else if(key==='export'){const r=report(state,pack);state.reportIds.push(r.report_id);await persist();download('learning_report.json',r)}else if(key==='backup')download('academy_backup.json',{kind:'academy-backup-v1',pack_version:pack.pack_version,language_id:pack.language_id,state});else if(key==='apply'){if(!pendingUpdate)return;validateUpdate(pendingUpdate,state,pack);state.order=[...pendingUpdate.lesson_order];state.updates.push(pendingUpdate);const saved=await persist();pendingUpdate=null;coach();if(saved)notice('Đã áp dụng thứ tự bài. Các đề xuất khác chưa tự động thực thi.')}})});
-try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();if(drive.savedClient())driveStatus('Drive chưa kết nối · Mở Tiến độ để đăng nhập lại');if(incoming)coach();else home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
+try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();if(drive.savedClient())driveStatus('Drive chưa kết nối · Mở Tiến độ để đăng nhập lại');if(incoming)coach();else if(location.hash==='#books')showLibrary();else home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
 
 window.addEventListener('hashchange', () => {
+  if (location.hash==='#books' && state && !busy) return showLibrary();
   const value = takeLink();
   if (!value) return;
   incoming = value;

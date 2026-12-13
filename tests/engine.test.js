@@ -38,3 +38,29 @@ test('Drive preserves concurrent branches until a common successor exists', () =
   assert.deepEqual(heads([a,b,c,d]),[d]);
   assert.equal(heads([{clock:{pc:1}},{clock:{pc:1}}]).length,2);
 });
+
+import {books,remember,validPage} from '../catalogue.js';
+import {validateBackup} from '../backup.js';
+test('FSI catalogue and bounded per-volume reading positions',()=>{
+  assert.equal(books.reduce((n,b)=>n+b.topics.length,0),55);
+  assert.equal(books.reduce((n,b)=>n+b.pages,0),2496);
+  books.forEach((b,i)=>{
+    assert.equal(b.offsets.length,b.topics.length);
+    assert.ok(b.offsets.every(p=>validPage(i+1,p)));
+  });
+  let r=remember(null,1,16);
+  for(let p=1;p<=31;p++) r=remember(r,2,p);
+  r=remember(r,2,15);
+  assert.equal(r.recent.length,30);
+  assert.deepEqual(r.last,{1:16,2:15});
+  assert.equal(r.recent.filter(x=>x.page===15).length,1);
+  assert.throws(()=>remember(r,4,465));
+  const state=newState(['one']);
+  const validate=()=>validateBackup({kind:'academy-backup-v1',pack_version:'v',state},
+    {pack_version:'v',lesson_ids:['one']},{one:{exercises:[]}},[]);
+  validate();
+  state.reading=r;
+  validate();
+  r.recent[0].page=0;
+  assert.throws(validate);
+});

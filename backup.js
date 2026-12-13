@@ -1,3 +1,4 @@
+import {validPage} from './catalogue.js';
 import {validateUpdate} from './engine.js';
 
 const record = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -19,6 +20,13 @@ export function validateBackup(file, pack, lessons, knowledge) {
   const s = file.state;
   const ids = new Set(knowledge.map(w => w.id));
   check(record(s) && s.version === 1 && unique(s.order) && s.order.length === pack.lesson_ids.length);
+  if ('reading' in s) {
+    check(record(s.reading));
+    const {last,recent}=s.reading;
+    check(record(last) && Array.isArray(recent) && recent.length <= 30);
+    for (const [k,page] of Object.entries(last)) check(/^[1-4]$/.test(k) && validPage(Number(k),page));
+    for (const r of recent) check(record(r) && validPage(r.volume,r.page) && date(r.at));
+  }
   check(s.order.every(k => pack.lesson_ids.includes(k)) && unique(s.reportIds));
   check(record(s.reviews) && record(s.done) && Array.isArray(s.attempts) && Array.isArray(s.updates));
   const prior = {reportIds:s.reportIds, updates:[]};

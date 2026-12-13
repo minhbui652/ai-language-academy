@@ -50,3 +50,9 @@ Both widths passed on 1be942a with Python 3.12, Playwright 1.62.0 and jsonschema
 - PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Each runs the full pilot, encrypted handoff and additional desktop/mobile contexts with mocked Identity Services and Drive HTTP responses.
 - PASS simulated Drive appDataFolder create, update, download after source closed, return to original browser, HTTP 503 and conflicting offline work, explicit resolution and HTTP 401 with local data retained.
 - BLOCKED real Google authorization and storage round trip until a dedicated OAuth Web client and user consent are available. No Google credentials or personal history entered in tests. Android hardware NOT RUN.
+
+## FSI library
+
+- PASS `npm test` 10/10 including catalogue bounds, distinct recent positions, per-volume resume and invalid backup rejection. PASS `sha256sum -c books/fsi/SHA256SUMS` for all four originals.
+- PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Local reader checks at 360 px rendered sample pages with nonblank canvas output in all four volumes, checked zoom, forward/back, direct jump, reload at page 44 and recent-page navigation. CI uses the matrix width for the reader and opens #books directly.
+- PASS simulated Drive handoff from a desktop on page 16 to a phone with a lesson in progress. No real account data used. Physical Android and exhaustive visual review of all pages remain untested.
