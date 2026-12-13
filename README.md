@@ -55,4 +55,4 @@ Bản sao trên Drive chứa tiến độ và câu trả lời dạng JSON trong
 
 Bộ [FSI Spanish Basic Course](books/fsi/README.md) gồm đủ 4 tập sách học viên, 55 bài và 2.496 trang. Mở **Đọc sách**, chọn bài trong mục lục hoặc nhập số trang PDF tính từ bìa. Có thể tải từng tập để đọc riêng. Chỉ trình đọc trong website lưu vị trí, gồm trang gần nhất từng tập và 30 trang vừa mở. Khi đã kết nối Drive, hãy đợi thông báo đồng bộ trước khi đổi máy. Lịch sử đọc nằm trong bản sao lưu riêng, không có trong báo cáo chấm điểm.
 
-Gợi ý cho buổi đầu: vào bài 1 ở trang PDF 16, đọc một đoạn hội thoại, che phần tiếng Tây Ban Nha rồi nói lại theo gợi ý tiếng Anh. Chọn Phóng to hoặc xoay ngang màn hình khi đọc trên điện thoại.
+Gợi ý cho buổi đầu: vào bài 1 ở trang PDF 16, đọc một đoạn hội thoại, che phần tiếng Tây Ban Nha rồi nói lại theo gợi ý tiếng Anh. Chạm ⅓ trái hoặc phải trang giấy để lật trang, chạm giữa để ẩn hoặc hiện thanh điều khiển. Dùng phím ← và → trên máy tính. Chọn Toàn màn hình rồi xoay ngang điện thoại để dễ đọc. Nếu trình duyệt không hỗ trợ, sách sẽ phủ vùng hiển thị của trang web. Bấm × hoặc Esc để thoát.

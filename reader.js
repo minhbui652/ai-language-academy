@@ -15,7 +15,7 @@ export function library(reading) {
     <p>Hội thoại và luyện nói theo mẫu, có giải thích bằng tiếng Anh.</p>
     ${last ? openButton(last.volume,last.page,`Đọc tiếp · Tập ${last.volume} · Trang ${last.page}`,'primary wide')
       : openButton(1,16,'Bắt đầu bài 1 · Câu nói thông dụng','primary wide')}
-    </div>
+    <p class="muted">Chạm mép trái hoặc phải để lật trang. Chạm giữa để ẩn hoặc hiện thanh đọc.</p></div>
     ${recent.length ? `<details class="card"><summary>Lịch sử đọc · ${recent.length} trang gần đây</summary>
       ${recent.map(r=>openButton(r.volume,r.page,`<span>Tập ${r.volume} · Trang ${r.page}</span><small>${new Date(r.at).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})}</small>`,'chapter')).join('')}</details>` : ''}
     ${books.map((book,i)=>{
@@ -32,25 +32,32 @@ export function library(reading) {
 export function mountReader(view,volume,start,save) {
   if (!validPage(volume,start)) throw Error('Trang không hợp lệ.');
   const book=books[volume-1];
-  view.innerHTML=`<div class="row between">
-    <button data-act="library">‹ Thư viện</button><strong>FSI · Tập ${volume}</strong>
-    <a href="${pdf(volume)}" target="_blank" rel="noopener">PDF gốc</a></div>
-    <div class="reader">
+  view.innerHTML=`<div class="reader" role="region" aria-label="FSI · Tập ${volume}">
+    <div class="book-bar">
+      <button data-act="library">‹ Thư viện</button>
       <select aria-label="Chuyển bài" id="unit">
-        <option value="1">Bìa và phần đầu sách</option>
+        <option value="1">Tập ${volume} · Bìa và phần đầu sách</option>
         ${book.topics.map((t,i)=>`<option value="${book.offsets[i]}">Bài ${book.start+i} · ${t}</option>`).join('')}
       </select>
+      <button id="zoom" class="primary" aria-label="Toàn màn hình" title="Toàn màn hình">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>
+        </svg><span>Toàn màn hình</span>
+      </button>
+    </div>
+    <div id="sheet" title="Chạm bên trái hoặc phải để lật trang, chạm giữa để ẩn hoặc hiện thanh đọc"></div>
+    <div class="book-bottom">
       <form id="pager">
-        <button type="button" id="prev" aria-label="Trang trước">‹</button>
+        <button type="button" id="prev" aria-label="Trang trước" title="Trang trước (←)">‹</button>
         <input id="page-number" aria-label="Số trang" type="number" min="1" max="${book.pages}" required value="${start}">
         <span>/ ${book.pages}</span><button>Đi</button>
-        <button type="button" id="next-page" aria-label="Trang sau">›</button>
+        <button type="button" id="next-page" aria-label="Trang sau" title="Trang sau (→)">›</button>
       </form>
-      <div id="sheet"></div>
-      <div class="row between"><small id="reading-status" role="status"></small>
-        <button id="zoom">Phóng to</button></div>
-      <p class="muted">Nhập số trang rồi nhấn Đi. Khi phóng to, vuốt để xem phần còn lại. Xoay ngang điện thoại để đọc dễ hơn.</p>
-    </div>`;
+      <small id="reading-status" role="status"></small>
+      <a href="${pdf(volume)}" target="_blank" rel="noopener">PDF gốc</a>
+    </div>
+    <button id="leave-focus" aria-label="Hiện thanh đọc" title="Hiện thanh đọc">✕</button>
+  </div>`;
   const el = id => view.querySelector('#'+id);
   const input = el('page-number'), sheet=el('sheet'), unit=el('unit'), status=el('reading-status');
   const prev=el('prev'), next=el('next-page');
@@ -83,16 +90,16 @@ export function mountReader(view,volume,start,save) {
       source.cleanup();
       if (stopped) return;
       sheet.replaceChildren(canvas);
-      sheet.scrollLeft=sheet.scrollTop=0;
       current=page;
       status.textContent='Trang '+page+' · Đang lưu…';
       try {
         const saved=await save(volume,page);
         status.textContent='Trang '+page+(saved?' · Đã lưu trên máy':' · Chưa lưu');
-      } catch { status.textContent='Chưa lưu vị trí. Nhấn Đi để thử lại.'; }
+      } catch { controls(false); status.textContent='Chưa lưu vị trí. Nhấn Đi để thử lại.'; }
     } catch {
       if (!stopped) {
         current=page;
+        controls(false);
         sheet.replaceChildren();
         status.textContent='Không tải được trang. Nhấn Đi để thử lại hoặc mở PDF gốc.';
       }
@@ -106,9 +113,68 @@ export function mountReader(view,volume,start,save) {
   next.onclick=()=>show((current||start)+1);
   el('pager').onsubmit=e=>{e.preventDefault();show(input.valueAsNumber);};
   unit.onchange=()=>show(Number(unit.value));
-  el('zoom').onclick=e=>{
-    e.target.textContent=sheet.classList.toggle('large')?'Vừa trang':'Phóng to';
+  const reader=view.querySelector('.reader');
+  const zoom=el('zoom'), leave=el('leave-focus');
+  document.body.classList.add('reading-book');
+  let full=false;
+  function controls(hidden) {
+    reader.classList.toggle('quiet',hidden);
+  }
+  function setFull(value) {
+    full=value;
+    controls(full);
+    const label=full?'Thoát toàn màn hình':'Toàn màn hình';
+    zoom.title=label;
+    zoom.setAttribute('aria-label',label);
+    zoom.querySelector('span').textContent=label;
+    leave.title=full?'Thoát toàn màn hình':'Hiện thanh đọc';
+    leave.setAttribute('aria-label',leave.title);
+  }
+  function exit() {
+    setFull(false);
+    if (document.fullscreenElement===reader) document.exitFullscreen().catch(()=>{});
+  }
+  zoom.onclick=async ()=>{
+    if (full) return exit();
+    setFull(true);
+    // Keep the edge-to-edge layout even where native fullscreen is unavailable.
+    if (reader.requestFullscreen && document.fullscreenEnabled) {
+      try { await reader.requestFullscreen(); } catch { /* viewport fallback */ }
+    }
   };
+  leave.onclick=exit;
+  reader.onfullscreenchange=()=>{
+    if (!document.fullscreenElement) setFull(false);
+  };
+  function turn(direction) {
+    if (!loading && current) show(current+direction);
+  }
+  sheet.onclick=e=>{
+    if (e.target.tagName!=='CANVAS') return;
+    const rect=e.target.getBoundingClientRect();
+    const fraction=(e.clientX-rect.left)/rect.width;
+    if (fraction<1/3) turn(-1);
+    else if (fraction>2/3) turn(1);
+    else controls(!reader.classList.contains('quiet'));
+  };
+  function keydown(e) {
+    if (e.key==='Escape' && (full || reader.classList.contains('quiet'))) {
+      exit();
+      return;
+    }
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,select,textarea')) return;
+    if (['ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)) {
+      e.preventDefault();
+      turn(['ArrowLeft','PageUp'].includes(e.key)?-1:1);
+    }
+  }
+  document.addEventListener('keydown',keydown);
   show(start);
-  return () => { stopped=true; task?.destroy().catch(()=>{}); };
+  return () => {
+    stopped=true;
+    document.removeEventListener('keydown',keydown);
+    document.body.classList.remove('reading-book');
+    exit();
+    task?.destroy().catch(()=>{});
+  };
 }
