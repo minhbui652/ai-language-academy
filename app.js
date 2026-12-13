@@ -1,6 +1,7 @@
 import {validateBackup} from './backup.js';
 import {id,grade,newState,reviewNext,dueKeys,metrics,report,validateUpdate} from './engine.js';
-import {openStore,readState,writeState} from './storage.js';
+import {seal,unseal} from './transfer.js';
+import {openStore,readState,writeState,replaceFromDevice,readRecovery} from './storage.js';
 const $=id=>document.getElementById(id),view=$('view'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const b=(label,action,cl='')=>`<button type="button" data-act="${esc(action)}" class="${cl}">${esc(label)}</button>`;
 const label={recognition:'Nhận biết',recall:'Tự nhớ',production:'Tự đặt câu',listening:'Nghe hiểu',delayed_recall:'Nhớ sau ≥7 ngày',speaking_self_report:'Nói (tự đánh giá)'};
@@ -52,7 +53,101 @@ function reviewCard(){const w=getWord(reviewKey);render(w?`<div class="card"><p 
 async function rateReview(known){const k=reviewKey,w=getWord(k),old=state.reviews[k],now=Date.now();state.attempts.push({attempt_id:id(),session_id:id(),exercise_id:'review:'+k,knowledge_ids:[k],skill:'recall',answer:null,outcome:known?'correct':'incorrect',hint_used:false,response_ms:0,occurred_at:new Date(now).toISOString(),first_attempt:true,cue_mode:'spoken'});state.reviews[k]=reviewNext(old,known,now);await persist();review()}
 function words(){screen='words';render(`<div class="card"><h2>Phát âm</h2><p class="muted">Giọng tổng hợp của thiết bị, không phải bản ghi người thật. Chọn giọng Tây Ban Nha có sẵn.</p><label for="voice">Giọng đọc</label><select id="voice"></select><div class="row">${b('Chậm','speed:0.7')}${b('Thường','speed:0.9')}${sound('Hola. Buenos días.')}</div></div><div class="card"><h2>Kho kiến thức · ${knowledge.length}</h2>${knowledge.map(wordCard).join('')}</div>`);refreshVoices();$('voice').onchange=e=>voicePref=e.target.value;}
 function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function coach(){screen='coach';const m=metrics(state.attempts);render(`<div class="stats"><div class="card"><strong>${Object.keys(state.done).length}/7</strong><small>Bài học</small></div><div class="card"><strong>${state.attempts.length}</strong><small>Lượt trả lời</small></div><div class="card"><strong>${dueKeys(state).length}</strong><small>Thẻ đến hạn</small></div></div><div class="card"><h2>Năng lực quan sát được</h2>${m.map(x=>`<div class="line row between"><span>${esc(label[x.skill])}</span><strong>${x.accuracy===null?'Chưa có dữ liệu':Math.round(x.accuracy*100)+'% ('+x.correct+'/'+x.eligible+')'}</strong></div>`).join('')}<small>Chỉ tính lượt đầu không gợi ý, loại trừ thẻ tự đánh giá; không phải điểm CEFR. Chưa đo nghe, nói hoặc trí nhớ dài hạn vì thiếu dữ liệu.</small></div><div class="card"><h2>AI Coach</h2><p>Xuất báo cáo, đính kèm trong ChatGPT và yêu cầu phân tích. Không cần API key.</p>${b('Xuất báo cáo JSON','export','primary wide')}<p class="muted">Báo cáo có câu trả lời của bạn, chỉ chia sẻ khi muốn.</p><label for="update">Nhập curriculum_update.json</label><input id="update" type="file" accept="application/json,.json"><div id="preview"></div><p class="muted">PoC chỉ áp dụng thứ tự bài; ngân sách và giới hạn từ mới được hiển thị nhưng chưa điều phối tự động.</p></div><div class="card"><h2>Sao lưu dữ liệu</h2>${b('Tải bản sao lưu','backup','wide')}<label for="restore">Khôi phục bản sao lưu</label><input id="restore" type="file" accept=".json,application/json"><p class="muted">Chỉ khôi phục bản sao lưu của ứng dụng này; tiến độ hiện tại sẽ bị thay thế sau xác nhận.</p></div>`);$('update').onchange=()=>action(async()=>{pendingUpdate=null;$('preview').textContent='';const f=$('update').files[0];if(!f)return;pendingUpdate=validateUpdate(JSON.parse(await f.text()),state,pack);$('preview').innerHTML=`<div class="card neutral"><strong>${esc(pendingUpdate.rationale)}</strong><p>Thứ tự: ${esc(pendingUpdate.lesson_order.join(' → '))}</p><p>Đề xuất tối đa ${pendingUpdate.new_items_cap} từ mới; ${esc(JSON.stringify(pendingUpdate.time_budget_minutes))}</p>${b('Áp dụng thứ tự bài','apply','primary wide')}</div>`});$('restore').onchange=()=>action(async()=>{const f=$('restore').files[0];if(!f)return;$('restore').value='';
+const prefix = '#academy-v1=';
+function takeLink() {
+  if (!location.hash.startsWith(prefix)) return '';
+  const payload = location.hash.slice(prefix.length);
+  history.replaceState(null, '', location.pathname + location.search);
+  return payload;
+}
+let incoming = takeLink();
+const snapshot = () => ({kind:'academy-backup-v1',language_id:pack.language_id,
+  pack_version:pack.pack_version,state});
+const devicePanel = () => `<div class="card">
+  <h2>Học trên máy khác</h2>
+  <p>Chuyển tiến độ giữa điện thoại và máy tính. Tạo liên kết mới mỗi lần đổi máy. Chỉ chuyển câu đã gửi.</p>
+  <p class="muted">Dùng cụm mật khẩu khó đoán từ 12 ký tự, không dùng mật khẩu tài khoản. Giữ riêng, không gửi cùng liên kết.</p>
+  <label for="transfer-pass">Cụm mật khẩu riêng</label>
+  <input class="answer" id="transfer-pass" type="password" autocomplete="off" minlength="12">
+  ${incoming ? b('Mở tiến độ nhận được','receive','primary wide') : b('Tạo liên kết mã hóa','send','primary wide')}
+  <div id="transfer-output"></div>
+  <details><summary>Dán liên kết từ máy khác</summary>
+    <textarea id="in-link" class="answer" aria-label="Liên kết nhận" spellcheck="false"></textarea>
+    ${b('Xem tiến độ trước khi nhận','paste','wide')}
+  </details>
+  <details><summary>Khôi phục sau khi đổi máy</summary>
+    <p>Máy này giữ một bản ngay trước lần nhận gần nhất.</p>
+    ${b('Xem bản trước khi nhận','recover','wide')}
+  </details>
+</div>`;
+
+async function receiveState(candidate) {
+  if (!storageOK) throw Error('Chưa mở được bộ nhớ. Hãy tải lại trang.');
+  const summary = s => Object.keys(s.done).length+' bài hoàn thành, '+s.attempts.length+' lượt, '+
+    (s.active ? 'đang học '+lessons[s.active.lessonId].goal_vi : 'không có bài dở');
+  if (JSON.stringify(candidate) === JSON.stringify(state)) {
+    notice('Hai bản tiến độ giống nhau.');
+    return;
+  }
+  const divergent = state.attempts.some((a,i) => JSON.stringify(a)!==JSON.stringify(candidate.attempts[i]));
+  const warning = divergent ? 'Có câu trả lời trên máy này không có trong bản nhận.\n' : '';
+  if (!confirm(warning+'Máy này: '+summary(state)+'\nBản nhận: '+summary(candidate)+
+    '\nThay thế tiến độ? Hai bản sẽ không gộp. Bản hiện tại được giữ để hoàn tác.')) return;
+  try {
+    await replaceFromDevice(state,candidate);
+  } catch {
+    throw Error('Chưa thể lưu. Tiến độ cũ còn nguyên. Đóng các tab khác và tải lại trang.');
+  }
+  state = candidate;
+  committed = structuredClone(state);
+  pendingUpdate = null;
+  incoming = '';
+  $('storage').textContent = '✓ Đã lưu trên máy';
+  home();
+  notice('Đã nhận tiến độ. Khi đổi máy lần tới, hãy tạo liên kết mới.');
+  window.scrollTo(0,0);
+}
+
+async function deviceAction(key) {
+  const password = $('transfer-pass').value;
+  if (key === 'recover') {
+    const old = await readRecovery();
+    if (!old) throw Error('Chưa có bản tiến độ trước khi nhận.');
+    return receiveState(validateBackup({...snapshot(),state:old},pack,lessons,knowledge));
+  }
+  if (key === 'copy') {
+    const link = $('out-link');
+    link.select();
+    try {
+      await navigator.clipboard.writeText(link.value);
+      $('copy-status').textContent = 'Đã sao chép. Gửi cho chính bạn rồi mở trên máy kia.';
+    } catch {
+      $('copy-status').textContent = 'Hãy sao chép phần liên kết đã chọn.';
+    }
+    return;
+  }
+  if (key === 'send') {
+    const payload = await seal(snapshot(),password);
+    $('transfer-pass').value = '';
+    $('transfer-output').innerHTML = `<p>Gửi riêng cho chính bạn. Nếu liên kết bị cắt, hãy dùng bản sao lưu JSON riêng tư.</p>
+      <textarea id="out-link" readonly class="answer" aria-label="Liên kết mã hóa"></textarea>
+      ${b('Sao chép liên kết','copy','wide')}<p role="status" id="copy-status"></p>`;
+    $('out-link').value = location.origin + location.pathname + prefix + payload;
+    return;
+  }
+  let file;
+  try {
+    const payload = key === 'paste' ? $('in-link').value.trim().split(prefix)[1] : incoming;
+    file = await unseal(payload,password);
+  } catch {
+    throw Error('Không mở được. Kiểm tra mật khẩu và liên kết đầy đủ.');
+  }
+  const candidate = validateBackup(file,pack,lessons,knowledge);
+  $('transfer-pass').value = '';
+  await receiveState(candidate);
+}
+
+function coach(){screen='coach';const m=metrics(state.attempts);render(`${devicePanel()}<div class="stats"><div class="card"><strong>${Object.keys(state.done).length}/7</strong><small>Bài học</small></div><div class="card"><strong>${state.attempts.length}</strong><small>Lượt trả lời</small></div><div class="card"><strong>${dueKeys(state).length}</strong><small>Thẻ đến hạn</small></div></div><div class="card"><h2>Năng lực quan sát được</h2>${m.map(x=>`<div class="line row between"><span>${esc(label[x.skill])}</span><strong>${x.accuracy===null?'Chưa có dữ liệu':Math.round(x.accuracy*100)+'% ('+x.correct+'/'+x.eligible+')'}</strong></div>`).join('')}<small>Chỉ tính lượt đầu không gợi ý, loại trừ thẻ tự đánh giá; không phải điểm CEFR. Chưa đo nghe, nói hoặc trí nhớ dài hạn vì thiếu dữ liệu.</small></div><div class="card"><h2>AI Coach</h2><p>Xuất báo cáo, đính kèm trong ChatGPT và yêu cầu phân tích. Không cần API key.</p>${b('Xuất báo cáo JSON','export','primary wide')}<p class="muted">Báo cáo có câu trả lời của bạn, chỉ chia sẻ khi muốn.</p><label for="update">Nhập curriculum_update.json</label><input id="update" type="file" accept="application/json,.json"><div id="preview"></div><p class="muted">PoC chỉ áp dụng thứ tự bài; ngân sách và giới hạn từ mới được hiển thị nhưng chưa điều phối tự động.</p></div><div class="card"><h2>Sao lưu dữ liệu</h2>${b('Tải bản sao lưu','backup','wide')}<label for="restore">Khôi phục bản sao lưu</label><input id="restore" type="file" accept=".json,application/json"><p class="muted">Chỉ khôi phục bản sao lưu của ứng dụng này; tiến độ hiện tại sẽ bị thay thế sau xác nhận.</p></div>`);$('update').onchange=()=>action(async()=>{pendingUpdate=null;$('preview').textContent='';const f=$('update').files[0];if(!f)return;pendingUpdate=validateUpdate(JSON.parse(await f.text()),state,pack);$('preview').innerHTML=`<div class="card neutral"><strong>${esc(pendingUpdate.rationale)}</strong><p>Thứ tự: ${esc(pendingUpdate.lesson_order.join(' → '))}</p><p>Đề xuất tối đa ${pendingUpdate.new_items_cap} từ mới; ${esc(JSON.stringify(pendingUpdate.time_budget_minutes))}</p>${b('Áp dụng thứ tự bài','apply','primary wide')}</div>`});$('restore').onchange=()=>action(async()=>{const f=$('restore').files[0];if(!f)return;$('restore').value='';
 notice('');
 const candidate=validateBackup(JSON.parse(await f.text()),pack,lessons,knowledge);
 if(confirm('Thay thế tiến độ hiện tại?')){
@@ -62,5 +157,13 @@ if(confirm('Thay thế tiến độ hiện tại?')){
   notice('Đã khôi phục bản sao lưu.');
 }
 });}
-document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(key==='say')speak(arg);else if(key==='speed'){rate=+arg;notice('Tốc độ '+arg+'×')}else if(key==='home')home();else if(key==='start')await start(arg);else if(key==='resume')resume();else if(key==='begin'){state.active.stage='quiz';await persist();quiz()}else if(key==='answer')await submit(arg);else if(key==='check')await submit($('answer')?.value??'');else if(key==='skip')await submit('',true);else if(key==='char'){const f=$('answer');f.setRangeText(arg,f.selectionStart,f.selectionEnd,'end');f.focus()}else if(key==='next')await next();else if(key==='ungrade'){const a=state.active,f=a.feedback,x=state.attempts.find(x=>x.attempt_id===f.attemptId);x.outcome='ungraded';f.outcome='ungraded';if(f.reviewKey){if(f.previousReview)state.reviews[f.reviewKey]=f.previousReview;else delete state.reviews[f.reviewKey]}await persist();quiz()}else if(key==='finish')await finish(arg);else if(key==='review')review();else if(key==='flip'){reviewFlip=true;reviewCard()}else if(key==='rate')await rateReview(arg==='yes');else if(key==='export'){const r=report(state,pack);state.reportIds.push(r.report_id);await persist();download('learning_report.json',r)}else if(key==='backup')download('academy_backup.json',{kind:'academy-backup-v1',pack_version:pack.pack_version,language_id:pack.language_id,state});else if(key==='apply'){if(!pendingUpdate)return;validateUpdate(pendingUpdate,state,pack);state.order=[...pendingUpdate.lesson_order];state.updates.push(pendingUpdate);const saved=await persist();pendingUpdate=null;coach();if(saved)notice('Đã áp dụng thứ tự bài. Các đề xuất khác chưa tự động thực thi.')}})});
-try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(['recover','send','receive','copy','paste'].includes(key))await deviceAction(key);else if(key==='say')speak(arg);else if(key==='speed'){rate=+arg;notice('Tốc độ '+arg+'×')}else if(key==='home')home();else if(key==='start')await start(arg);else if(key==='resume')resume();else if(key==='begin'){state.active.stage='quiz';await persist();quiz()}else if(key==='answer')await submit(arg);else if(key==='check')await submit($('answer')?.value??'');else if(key==='skip')await submit('',true);else if(key==='char'){const f=$('answer');f.setRangeText(arg,f.selectionStart,f.selectionEnd,'end');f.focus()}else if(key==='next')await next();else if(key==='ungrade'){const a=state.active,f=a.feedback,x=state.attempts.find(x=>x.attempt_id===f.attemptId);x.outcome='ungraded';f.outcome='ungraded';if(f.reviewKey){if(f.previousReview)state.reviews[f.reviewKey]=f.previousReview;else delete state.reviews[f.reviewKey]}await persist();quiz()}else if(key==='finish')await finish(arg);else if(key==='review')review();else if(key==='flip'){reviewFlip=true;reviewCard()}else if(key==='rate')await rateReview(arg==='yes');else if(key==='export'){const r=report(state,pack);state.reportIds.push(r.report_id);await persist();download('learning_report.json',r)}else if(key==='backup')download('academy_backup.json',{kind:'academy-backup-v1',pack_version:pack.pack_version,language_id:pack.language_id,state});else if(key==='apply'){if(!pendingUpdate)return;validateUpdate(pendingUpdate,state,pack);state.order=[...pendingUpdate.lesson_order];state.updates.push(pendingUpdate);const saved=await persist();pendingUpdate=null;coach();if(saved)notice('Đã áp dụng thứ tự bài. Các đề xuất khác chưa tự động thực thi.')}})});
+try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();if(incoming)coach();else home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
+
+window.addEventListener('hashchange', () => {
+  const value = takeLink();
+  if (!value) return;
+  incoming = value;
+  if (state && !busy) coach();
+  else notice('Mở Tiến độ để nhận liên kết.');
+});

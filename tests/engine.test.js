@@ -16,3 +16,16 @@ test('legacy delayed and self-rated attempts do not imply retention or recall', 
     {...row,skill:'delayed_recall',cue_mode:'typed'}]);
   assert.ok(scores.every(m => m.eligible === 0 && m.accuracy === null));
 });
+
+import {seal, unseal} from '../transfer.js';
+test('device payload rejects tampering, short passwords and wrong keys', async () => {
+  const sample = {text:'¿Cómo estás? · Xin chào'};
+  const password = 'test only password';
+  await assert.rejects(seal(sample,'123'));
+  const encrypted = await seal(sample,password);
+  assert.notEqual(await seal(sample,password),encrypted);
+  assert.deepEqual(await unseal(encrypted,password),sample);
+  await assert.rejects(unseal(encrypted,password+'x'));
+  const changed = encrypted.slice(0,50)+(encrypted[50]==='A'?'B':'A')+encrypted.slice(51);
+  await assert.rejects(unseal(changed,password));
+});

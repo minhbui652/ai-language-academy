@@ -34,3 +34,13 @@ Use one tab and the same browser profile. Start with **Ôn trước** if shown, 
 - MDN: https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices
 - MDN: https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria
 - FSRS for later implementation: https://open-spaced-repetition.github.io/ts-fsrs/guide/quick-start
+
+## Chuyển tiến độ giữa máy tính và điện thoại
+
+1. Gửi câu trả lời trước khi đổi máy. Mở **Tiến độ → Học trên máy khác** và nhập một cụm mật khẩu riêng dài ít nhất 12 ký tự.
+2. Chọn **Tạo liên kết mã hóa → Sao chép liên kết** và gửi riêng cho chính mình. Giữ mật khẩu riêng, tránh dịch vụ rút gọn URL.
+3. Mở liên kết trong trình duyệt thường dùng trên máy kia. Hoặc dán nguyên liên kết ở **Tiến độ → Dán liên kết từ máy khác**. Nhập cùng mật khẩu và kiểm tra số lượt trước khi thay thế.
+4. Khi quay lại máy trước, tạo liên kết mới từ máy vừa học. Mỗi liên kết là một bản chụp cố định. Không học tiếp độc lập trên cả hai bản vì lịch sử không tự gộp.
+5. Nếu nhận nhầm, dùng **Khôi phục sau khi đổi máy** trên máy nhận. Trình duyệt giữ một bản trước lần nhận gần nhất.
+
+Liên kết không tự hết hạn. Người có cả liên kết và mật khẩu có thể đọc tiến độ. Nếu ứng dụng nhắn tin cắt liên kết dài, dùng bản sao lưu JSON qua kênh riêng tư. Tệp JSON không mã hóa.
