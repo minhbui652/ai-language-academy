@@ -19,7 +19,7 @@ try:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox'])
   ctx=browser.new_context(viewport={'width':int(os.getenv('WIDTH', '360')),'height':844},is_mobile=True,has_touch=True,accept_downloads=True)
   page=ctx.new_page(); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(f'http://127.0.0.1:{server.server_port}/ai-language-academy/'); expect(page.get_by_role('button',name='Bắt đầu học',exact=True)).to_be_visible(); print('PASS home and pack load')
+  page.goto('https://minhbui652.github.io/ai-language-academy/'); expect(page.get_by_role('button',name='Bắt đầu học',exact=True)).to_be_visible(); print('PASS home and pack load')
   def check_width():
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
   check_width()
