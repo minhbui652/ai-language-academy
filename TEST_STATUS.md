@@ -5,8 +5,8 @@ Synthetic data in a fresh context per run. Commands from repository root.
 
 | Command | Result |
 |---|---|
-| `npm test` | PASS 5/5 including ñ, missing stress marks, variants, provisional schedule, metrics and update checks |
-| `node --check app.js && node --check storage.js && node --check engine.js` | PASS |
+| `npm test` | PASS 7/7 including ñ, missing stress marks, variants, provisional schedule, metrics and update checks |
+| `for file in *.js; do node --check "$file"; done` | PASS |
 | `python docs/design-v1.1/validate.py` | PASS 8 design fixture checks including invalid data |
 | `python tests/pack_test.py` | PASS runtime/reference parity, 7 lesson schemas, 27 items with IPA and locale, 83 unique exercises, references and choices |
 | `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` | PASS 360 × 844 |
@@ -17,9 +17,20 @@ Both browser runs served the project at /ai-language-academy/ over local HTTP.
 - PASS downloaded report validates v1.0 with nine attempts and null listening accuracy. Wrong pack rejected. Confirmed update changes next lesson and persists on reload. Backup restored over same history without duplicating attempts.
 - PASS actual no-Spanish-voice notice. Simulated late voice list, es-MX preference, synthesis error and quota write warning passed.
 - BLOCKED audible playback in this environment because Chromium exposed no Spanish voice.
-- NOT RUN physical Android, real IME, audible quality, days 2–7 end-to-end, live Pages, long-term retention and independent language review. No FSRS or Drive tests.
+- NOT RUN physical Android, real IME, audible quality, live Pages, long-term retention and independent language review. No FSRS or Drive tests.
 
 Only schema and synthetic examples are tracked for reports and updates. The staging review checked filenames, common secret patterns and ignore rules for local downloads.
+
+## Issue #4 pilot gate
+
+Both widths passed on 1be942a with Python 3.12, Playwright 1.62.0 and jsonschema 4.26.0. Each width used an additional clean context for the full pilot.
+
+- PASS days 1–7, reload during each applicable intro, question, feedback and speaking checkpoint, revisit after completion. Export matched all 83 expected exercise IDs in order, 83 unique attempt IDs and seven sessions. Scripted answers are test fixtures.
+- PASS paired click events, paired Enter events and navigation dispatched before IndexedDB completion. These simulate races and do not establish physical touchscreen behavior.
+- PASS all 27 IPA strings visible, no extra attempts after missing voice. Unlisted answer flagged ungraded in a repeat session.
+- PASS invalid pack, language, attempt, session, exercise, knowledge, review, completion and checkpoint rejected. Simulated quota failure preserved the full prior snapshot in memory and after reload. Successful restore switched between completed and in-progress snapshots.
+- PASS simulated eight-day clock advance, first action opens due cards, lesson list remains enabled, paired rating records one review. Accuracy unchanged and delayed recall remains null.
+- CI runs the same suites using Playwright-managed Chromium. See the latest Pilot QA check on PR #3 for hosted results.
 
 ## Issue #2 regression
 
