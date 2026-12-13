@@ -1,0 +1,9 @@
+PASS valid learning_report
+PASS valid curriculum_update
+PASS valid lesson
+PASS rejected invalid learning_report schema_version
+PASS rejected invalid curriculum_update new_items_cap
+PASS rejected invalid lesson status
+PASS example semantic checks: budget, report/version references, metric arithmetic
+PASS rejected missing pronunciation
+Schema/fixture validation only. No browser or audio playback test performed.

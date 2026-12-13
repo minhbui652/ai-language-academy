@@ -1,0 +1,299 @@
+[
+  {
+    "id": "hola",
+    "target": "Hola",
+    "meaning_vi": "Xin chào",
+    "english_bridge": "Hello",
+    "pronunciation": {
+      "ipa": "/ˈola/",
+      "locale": "es-MX",
+      "note_vi": "H câm; nhấn âm đầu."
+    }
+  },
+  {
+    "id": "gracias",
+    "target": "Gracias",
+    "meaning_vi": "Cảm ơn",
+    "english_bridge": "Thank you",
+    "pronunciation": {
+      "ipa": "/ˈɡɾasjas/",
+      "locale": "es-MX",
+      "note_vi": "C trước i đọc như s ở Mexico."
+    }
+  },
+  {
+    "id": "por-favor",
+    "target": "Por favor",
+    "meaning_vi": "Làm ơn",
+    "english_bridge": "Please",
+    "pronunciation": {
+      "ipa": "/poɾ faˈboɾ/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm cuối của favor."
+    }
+  },
+  {
+    "id": "adios",
+    "target": "Adiós",
+    "meaning_vi": "Tạm biệt",
+    "english_bridge": "Goodbye",
+    "pronunciation": {
+      "ipa": "/aˈdjos/",
+      "locale": "es-MX",
+      "note_vi": "Dấu sắc chỉ trọng âm."
+    }
+  },
+  {
+    "id": "buenos-dias",
+    "target": "Buenos días",
+    "meaning_vi": "Chào buổi sáng",
+    "english_bridge": "Good morning",
+    "pronunciation": {
+      "ipa": "/ˈbwenos ˈdias/",
+      "locale": "es-MX",
+      "note_vi": "Días có hai âm tiết."
+    }
+  },
+  {
+    "id": "como-estas",
+    "target": "¿Cómo estás?",
+    "meaning_vi": "Bạn khỏe không?",
+    "english_bridge": "How are you?",
+    "pronunciation": {
+      "ipa": "/ˈkomo esˈtas/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm đầu cómo và âm cuối estás."
+    }
+  },
+  {
+    "id": "estoy-bien",
+    "target": "Estoy bien",
+    "meaning_vi": "Tôi khỏe",
+    "english_bridge": "I am fine",
+    "pronunciation": {
+      "ipa": "/esˈtoj bjen/",
+      "locale": "es-MX",
+      "note_vi": "Bien có một âm tiết."
+    }
+  },
+  {
+    "id": "hasta-luego",
+    "target": "Hasta luego",
+    "meaning_vi": "Hẹn gặp lại",
+    "english_bridge": "See you later",
+    "pronunciation": {
+      "ipa": "/ˈasta ˈlweɡo/",
+      "locale": "es-MX",
+      "note_vi": "H câm."
+    }
+  },
+  {
+    "id": "y-tu",
+    "target": "¿Y tú?",
+    "meaning_vi": "Còn bạn?",
+    "english_bridge": "And you?",
+    "pronunciation": {
+      "ipa": "/i ˈtu/",
+      "locale": "es-MX",
+      "note_vi": "Y đứng riêng đọc như nguyên âm i."
+    }
+  },
+  {
+    "id": "me-llamo",
+    "target": "Me llamo",
+    "meaning_vi": "Tôi tên là",
+    "english_bridge": "My name is",
+    "pronunciation": {
+      "ipa": "/me ˈʝamo/",
+      "locale": "es-MX",
+      "note_vi": "Ll thường đọc như âm y phụ âm trong giọng Mexico."
+    }
+  },
+  {
+    "id": "como-te-llamas",
+    "target": "¿Cómo te llamas?",
+    "meaning_vi": "Bạn tên gì?",
+    "english_bridge": "What is your name?",
+    "pronunciation": {
+      "ipa": "/ˈkomo te ˈʝamas/",
+      "locale": "es-MX",
+      "note_vi": "Cách hỏi thân mật."
+    }
+  },
+  {
+    "id": "soy-de",
+    "target": "Soy de",
+    "meaning_vi": "Tôi đến từ",
+    "english_bridge": "I am from",
+    "pronunciation": {
+      "ipa": "/soj de/",
+      "locale": "es-MX",
+      "note_vi": "Soy có một âm tiết."
+    }
+  },
+  {
+    "id": "de-donde-eres",
+    "target": "¿De dónde eres?",
+    "meaning_vi": "Bạn đến từ đâu?",
+    "english_bridge": "Where are you from?",
+    "pronunciation": {
+      "ipa": "/de ˈdonde ˈeɾes/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm đầu của dónde và eres."
+    }
+  },
+  {
+    "id": "mucho-gusto",
+    "target": "Mucho gusto",
+    "meaning_vi": "Rất vui được gặp bạn",
+    "english_bridge": "Nice to meet you",
+    "pronunciation": {
+      "ipa": "/ˈmutʃo ˈɡusto/",
+      "locale": "es-MX",
+      "note_vi": "Ch là một âm tắc-xát."
+    }
+  },
+  {
+    "id": "quiero",
+    "target": "Quiero",
+    "meaning_vi": "Tôi muốn",
+    "english_bridge": "I want",
+    "pronunciation": {
+      "ipa": "/ˈkjeɾo/",
+      "locale": "es-MX",
+      "note_vi": "U không phát âm trong qui."
+    }
+  },
+  {
+    "id": "agua",
+    "target": "Agua",
+    "meaning_vi": "Nước",
+    "english_bridge": "Water",
+    "pronunciation": {
+      "ipa": "/ˈaɡwa/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm đầu."
+    }
+  },
+  {
+    "id": "cafe",
+    "target": "Café",
+    "meaning_vi": "Cà phê",
+    "english_bridge": "Coffee",
+    "pronunciation": {
+      "ipa": "/kaˈfe/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm cuối."
+    }
+  },
+  {
+    "id": "beber",
+    "target": "Beber",
+    "meaning_vi": "Uống",
+    "english_bridge": "To drink",
+    "pronunciation": {
+      "ipa": "/beˈbeɾ/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm cuối."
+    }
+  },
+  {
+    "id": "necesito",
+    "target": "Necesito",
+    "meaning_vi": "Tôi cần",
+    "english_bridge": "I need",
+    "pronunciation": {
+      "ipa": "/neseˈsito/",
+      "locale": "es-MX",
+      "note_vi": "C trước e đọc như s ở Mexico."
+    }
+  },
+  {
+    "id": "me-gusta",
+    "target": "Me gusta",
+    "meaning_vi": "Tôi thích",
+    "english_bridge": "I like",
+    "pronunciation": {
+      "ipa": "/me ˈɡusta/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm đầu của gusta."
+    }
+  },
+  {
+    "id": "no-me-gusta",
+    "target": "No me gusta",
+    "meaning_vi": "Tôi không thích",
+    "english_bridge": "I do not like",
+    "pronunciation": {
+      "ipa": "/no me ˈɡusta/",
+      "locale": "es-MX",
+      "note_vi": "No đứng trước me gusta."
+    }
+  },
+  {
+    "id": "te",
+    "target": "Té",
+    "meaning_vi": "Trà",
+    "english_bridge": "Tea",
+    "pronunciation": {
+      "ipa": "/te/",
+      "locale": "es-MX",
+      "note_vi": "Dấu viết phân biệt té và te."
+    }
+  },
+  {
+    "id": "viajar",
+    "target": "Viajar",
+    "meaning_vi": "Đi du lịch",
+    "english_bridge": "To travel",
+    "pronunciation": {
+      "ipa": "/bjaˈxaɾ/",
+      "locale": "es-MX",
+      "note_vi": "J là âm xát; nhấn âm cuối."
+    }
+  },
+  {
+    "id": "no-entiendo",
+    "target": "No entiendo",
+    "meaning_vi": "Tôi không hiểu",
+    "english_bridge": "I do not understand",
+    "pronunciation": {
+      "ipa": "/no enˈtjendo/",
+      "locale": "es-MX",
+      "note_vi": "Nhấn âm tiết tien."
+    }
+  },
+  {
+    "id": "puedes-repetir",
+    "target": "¿Puedes repetir?",
+    "meaning_vi": "Bạn có thể nhắc lại không?",
+    "english_bridge": "Can you repeat?",
+    "pronunciation": {
+      "ipa": "/ˈpwedes repeˈtiɾ/",
+      "locale": "es-MX",
+      "note_vi": "R đầu repetir rung; nhấn tir."
+    }
+  },
+  {
+    "id": "mas-despacio",
+    "target": "Más despacio",
+    "meaning_vi": "Chậm hơn",
+    "english_bridge": "More slowly",
+    "pronunciation": {
+      "ipa": "/mas desˈpasjo/",
+      "locale": "es-MX",
+      "note_vi": "C trước i đọc như s ở Mexico."
+    }
+  },
+  {
+    "id": "hablo",
+    "target": "Hablo",
+    "meaning_vi": "Tôi nói",
+    "english_bridge": "I speak",
+    "pronunciation": {
+      "ipa": "/ˈablo/",
+      "locale": "es-MX",
+      "note_vi": "H câm."
+    }
+  }
+]

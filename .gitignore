@@ -1,0 +1,7 @@
+learning_report*.json
+academy_backup*.json
+curriculum_update.json
+node_modules/
+__pycache__/
+tests/home-preview.png
+.env*

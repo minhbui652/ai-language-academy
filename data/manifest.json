@@ -1,0 +1,26 @@
+{
+  "pack_version": "0.1.0",
+  "schema_version": "1.1",
+  "language_id": "es",
+  "locale": "es-MX",
+  "level": "Pre-A1 / early A1 reference",
+  "status": "draft",
+  "lesson_ids": [
+    "es-01",
+    "es-02",
+    "es-03",
+    "es-04",
+    "es-05",
+    "es-06",
+    "es-07"
+  ],
+  "sources": {
+    "trayectos": "https://trayectosoer.org/v1/mod0/introduccion-comunicativa/",
+    "trayectos_index": "https://trayectosoer.org/v1/",
+    "cervantes": "https://cvc.cervantes.es/ensenanza/biblioteca_ele/plan_curricular/indice.htm",
+    "cefr": "https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors-search",
+    "tts": "https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices"
+  },
+  "content_origin": "Original pilot examples; sources used for curriculum alignment, not copied textbook dialogues.",
+  "audio": "No bundled audio; device TTS optional. No scored listening until reviewed."
+}

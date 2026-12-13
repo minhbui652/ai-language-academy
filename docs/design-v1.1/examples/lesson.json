@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-01",
+  "goal_vi": "Chào và cảm ơn trong một tình huống đơn giản.",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "hola",
+      "target": "Hola",
+      "meaning_vi": "Xin chào",
+      "english_bridge": "Hello",
+      "pronunciation": {
+        "ipa": "/ˈola/",
+        "locale": "es-MX",
+        "note_vi": "H không phát âm."
+      }
+    },
+    {
+      "id": "gracias",
+      "target": "Gracias",
+      "meaning_vi": "Cảm ơn",
+      "english_bridge": "Thank you",
+      "pronunciation": {
+        "ipa": "/ˈɡɾasjas/",
+        "locale": "es-MX",
+        "note_vi": "C trước i phát âm như s trong giọng Mexico."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "recall-hola",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "hola"
+      ],
+      "prompt_vi": "Nói xin chào bằng tiếng Tây Ban Nha.",
+      "accepted_answers": [
+        "Hola"
+      ],
+      "feedback_vi": "H không phát âm.",
+      "media_id": null
+    },
+    {
+      "id": "recall-gracias",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "gracias"
+      ],
+      "prompt_vi": "Nói cảm ơn bằng tiếng Tây Ban Nha.",
+      "accepted_answers": [
+        "Gracias",
+        "Muchas gracias"
+      ],
+      "feedback_vi": "Gracias là lời cảm ơn; muchas gracias là cảm ơn rất nhiều.",
+      "media_id": null
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cutoff_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "language_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pack_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_minutes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skill": {
+            "enum": [
+              "recognition",
+              "recall",
+              "listening",
+              "production",
+              "delayed_recall",
+              "speaking_self_report"
+            ]
+          },
+          "correct": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "eligible": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accuracy": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "skill",
+          "correct",
+          "eligible",
+          "accuracy"
+        ]
+      }
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "attempt_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exercise_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "skill": {
+            "enum": [
+              "recognition",
+              "recall",
+              "listening",
+              "production",
+              "delayed_recall",
+              "speaking_self_report"
+            ]
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "correct",
+              "incorrect",
+              "ungraded",
+              "technical_error"
+            ]
+          },
+          "hint_used": {
+            "type": "boolean"
+          },
+          "response_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "occurred_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "first_attempt": {
+            "type": "boolean"
+          },
+          "cue_mode": {
+            "enum": [
+              "choice",
+              "typed",
+              "audio",
+              "spoken",
+              "build"
+            ]
+          }
+        },
+        "required": [
+          "attempt_id",
+          "session_id",
+          "exercise_id",
+          "knowledge_ids",
+          "skill",
+          "answer",
+          "outcome",
+          "hint_used",
+          "response_ms",
+          "occurred_at",
+          "first_attempt",
+          "cue_mode"
+        ]
+      }
+    },
+    "due_reviews": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "report_id",
+    "created_at",
+    "cutoff_at",
+    "language_id",
+    "pack_version",
+    "target_minutes",
+    "metrics",
+    "attempts",
+    "due_reviews",
+    "notes"
+  ]
+}
