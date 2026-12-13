@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 site = TemporaryDirectory()
 project = Path(site.name) / 'ai-language-academy'
 project.mkdir()
-for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', '.nojekyll'):
+for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', 'backup.js', '.nojekyll'):
     shutil.copyfile(ROOT / name, project / name)
 shutil.copytree(ROOT / 'data', project / 'data')
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=site.name))
@@ -58,7 +58,7 @@ try:
   assert json.loads(data)['state']['attempts']==r['attempts']
   page.on('dialog',lambda dialog: dialog.accept())
   page.locator('#restore').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':data})
-  expect(page.locator('#restore')).to_have_value('')
+  expect(page.locator('#notice')).to_contain_text('Đã khôi phục')
   page.reload()
   page.get_by_role('button',name='Tiến độ',exact=True).click()
   with page.expect_download() as restored:
@@ -104,6 +104,9 @@ try:
   expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible(timeout=2000)
   assert not errors,errors
   print('PASS startup read failure preserves existing IndexedDB progress')
+  from pilot import run_pilot
+  pilot=browser.new_context(viewport=page.viewport_size,is_mobile=True,has_touch=True,accept_downloads=True)
+  run_pilot(pilot.new_page(),ROOT,page.url)
   browser.close()
 finally:
  server.shutdown();server.server_close();site.cleanup()
