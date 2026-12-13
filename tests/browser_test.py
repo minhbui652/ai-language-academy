@@ -50,6 +50,7 @@ try:
   expect(page.locator('#preview')).to_be_empty()
   page.locator('#update').set_input_files({'name':'update.json','mimeType':'application/json','buffer':json.dumps(update).encode()});expect(page.get_by_role('button',name='Áp dụng thứ tự bài')).to_be_visible();page.get_by_role('button',name='Áp dụng thứ tự bài').click();expect(page.locator('#notice')).to_contain_text('Đã áp dụng');page.get_by_role('button',name='Học',exact=True).click();expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible();print('PASS import + apply lesson order')
   page.reload()
+  expect(page.locator('.hero')).to_be_visible(timeout=10000)
   expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible()
   page.get_by_role('button',name='Tiến độ',exact=True).click()
   with page.expect_download() as backup:
@@ -60,6 +61,7 @@ try:
   page.locator('#restore').set_input_files({'name':'backup.json','mimeType':'application/json','buffer':data})
   expect(page.locator('#notice')).to_contain_text('Đã khôi phục')
   page.reload()
+  expect(page.locator('.hero')).to_be_visible(timeout=10000)
   page.get_by_role('button',name='Tiến độ',exact=True).click()
   with page.expect_download() as restored:
    page.get_by_role('button',name='Xuất báo cáo JSON').click()
@@ -97,10 +99,12 @@ try:
     }
   }''')
   page.reload()
+  expect(page.locator('.hero')).to_be_visible(timeout=10000)
   expect(page.locator('#storage')).to_contain_text('Chưa lưu')
   page.get_by_role('button',name='Bắt đầu học',exact=True).tap()
   expect(page.get_by_role('button',name='Bắt đầu luyện tập')).to_be_visible()
   page.reload()
+  expect(page.locator('.hero')).to_be_visible(timeout=10000)
   expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible(timeout=10000)
   assert not errors,errors
   print('PASS startup read failure preserves existing IndexedDB progress')

@@ -34,6 +34,7 @@ def run_pilot(page, root, url):
             'buffer':json.dumps(file).encode()})
         expect(page.locator('#notice')).to_contain_text(message)
 
+    expect(btn('Bắt đầu học')).to_be_visible(timeout=10000)
     btn('Từ vựng').tap()
     ipa = page.locator('.ipa')
     expect(ipa).to_have_text([w['pronunciation']['ipa'] for w in load('knowledge')])
