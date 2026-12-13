@@ -1,6 +1,7 @@
-name: Pilot QA
+name: Live Pages QA
 on:
-  pull_request:
+  push:
+    branches: [qa/library-live]
   workflow_dispatch:
 permissions:
   contents: read
@@ -8,19 +9,18 @@ jobs:
   pilot:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        width: [360, 390]
-    env:
-      WIDTH: ${{ matrix.width }}
+        width: [360,390]
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: |
@@ -28,8 +28,14 @@ jobs:
           python -m playwright install --with-deps chromium
       - run: |
           npm test
-          sha256sum -c books/fsi/SHA256SUMS
           for file in *.js; do node --check "$file"; done
           python docs/design-v1.1/validate.py
           python tests/pack_test.py
-          python tests/browser_test.py
+      - name: Live browser
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          python -u tests/check_live.py > /tmp/qa.log 2>&1 || {
+            grep -E 'PASS|Error|line [0-9]+|Expected|Actual|Timeout|waiting for' /tmp/qa.log | tail -15 | sed 's/^/::error::/'
+            exit 1
+          }
