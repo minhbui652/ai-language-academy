@@ -34,3 +34,9 @@ Prioritize real Android keyboard, audio and reload checks, multi-tab conflict pr
 - PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Both completed the seven lessons. See TEST_STATUS.md for the failure simulations.
 - BLOCKED audible Spanish in local Chromium. NOT RUN Android hardware, independent IPA/content review or deployed Pages. Obtain review and approval before merging or publishing.
 - First pilot feedback should distinguish independent recall from recognition and contextual production. Use private exports only. Do not infer listening or speaking proficiency from button presses. Prioritize observed friction and missing evidence before adding services.
+
+## Cross-device handoff
+
+Keep IndexedDB as primary storage. Explicit encrypted snapshots work across browsers without a backend or OAuth. The app compresses v1 backups and uses PBKDF2-SHA256 (600,000 rounds, random 16-byte salt) and AES-256-GCM (random 12-byte IV). Only ciphertext and crypto parameters appear in the URL fragment, removed from the current address on import. No key is persisted by the app. A messaging provider may see the encrypted link. Use a strong unique passphrase.
+
+Validate before confirmation. Store one recovery point and replace progress in the same IndexedDB transaction, checking for concurrent changes first. No background sync, history merge or password recovery. Keep one active device and one tab. Cloud authentication remains separate.

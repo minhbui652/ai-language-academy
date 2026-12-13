@@ -37,3 +37,9 @@ Both widths passed on 1be942a with Python 3.12, Playwright 1.62.0 and jsonschema
 - PASS original E2E on 68cdd92 with `CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`.
 - FAIL before fix with the extended 360 px command above. After a simulated IndexedDB read exception, starting a lesson replaced the saved next lesson with a new session on reload.
 - PASS after fix at both widths. A session started after the read exception leaves the previously saved lesson order and completion intact.
+
+## Device handoff — 2026-12-13
+
+- PASS `npm test` 8/8 including Unicode round trip, randomized encryption, wrong password, minimum length and tamper rejection.
+- PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Both include isolated 1200 px and 360 px contexts. Test a link after one answer, wrong password, receive, reload, submit on phone, paste back, confirm two attempts, undo and reload to one attempt.
+- NOT RUN physical devices, third-party messenger URL limits or native clipboard permissions.
