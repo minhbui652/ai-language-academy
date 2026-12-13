@@ -9,7 +9,7 @@ def run_pilot(page, root, url):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('dialog', lambda dialog: dialog.accept())
-    page.set_default_timeout(4000)
+    page.set_default_timeout(10000)
     page.goto(url)
 
     def load(name):

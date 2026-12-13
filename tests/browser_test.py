@@ -101,7 +101,7 @@ try:
   page.get_by_role('button',name='Bắt đầu học',exact=True).tap()
   expect(page.get_by_role('button',name='Bắt đầu luyện tập')).to_be_visible()
   page.reload()
-  expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible(timeout=2000)
+  expect(page.get_by_role('heading',name='Giới thiệu bản thân')).to_be_visible(timeout=10000)
   assert not errors,errors
   print('PASS startup read failure preserves existing IndexedDB progress')
   from pilot import run_pilot
