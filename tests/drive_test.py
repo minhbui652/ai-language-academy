@@ -84,10 +84,17 @@ def drive_test(browser, url):
     expect(desktop.get_by_role('heading',name='Chính xác')).to_be_visible()
     synced(desktop)
     assert len(files['1']['backup']['state']['attempts']) == 1
+    tap(desktop,'Đọc sách')
+    tap(desktop,'Bắt đầu bài 1 · Câu nói thông dụng')
+    expect(desktop.locator('#reading-status')).to_contain_text('Trang 16 · Đã lưu',timeout=30000)
+    synced(desktop)
+    assert files['1']['backup']['state']['reading']['last']['1'] == 16
     desktop.close()
 
     phone = device(360)
     connect(phone)
+    tap(phone,'Đọc sách')
+    expect(phone.get_by_role('button',name='Đọc tiếp · Tập 1 · Trang 16')).to_be_visible()
     tap(phone,'Học')
     tap(phone,'Tiếp tục')
     tap(phone,'Tiếp tục')

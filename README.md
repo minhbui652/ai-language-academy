@@ -50,3 +50,9 @@ Liên kết không tự hết hạn. Người có cả liên kết và mật kh�
 [Xem hướng dẫn thiết lập](https://minhbui652.github.io/ai-language-academy/drive-setup.html). Cần một Google Cloud Web Client ID của riêng bạn và quyền drive.appdata. Mở **Tiến độ → Đồng bộ Google Drive** trên máy có dữ liệu trước. Kết nối lần lượt với cùng tài khoản và cùng Client ID. Đợi “Đã đồng bộ Drive” trước khi tắt máy. Sau khi trang đóng hoặc phiên hết hạn, cần kết nối lại. Chỉ Client ID được ghi nhớ, không lưu token đăng nhập.
 
 Bản sao trên Drive chứa tiến độ và câu trả lời dạng JSON trong vùng riêng của ứng dụng. Không chia sẻ công khai, không mã hóa đầu cuối. Khi hai máy cùng học ngoại tuyến, sao lưu trước khi chọn bản giữ lại. Mỗi trình duyệt có một tệp riêng. Ngắt kết nối dừng đồng bộ, không xóa tệp. Dùng một tab học trên mỗi thiết bị.
+
+## [Đọc sách](https://minhbui652.github.io/ai-language-academy/#books)
+
+Bộ [FSI Spanish Basic Course](books/fsi/README.md) gồm đủ 4 tập sách học viên, 55 bài và 2.496 trang. Mở **Đọc sách**, chọn bài trong mục lục hoặc nhập số trang PDF tính từ bìa. Có thể tải từng tập để đọc riêng. Chỉ trình đọc trong website lưu vị trí, gồm trang gần nhất từng tập và 30 trang vừa mở. Khi đã kết nối Drive, hãy đợi thông báo đồng bộ trước khi đổi máy. Lịch sử đọc nằm trong bản sao lưu riêng, không có trong báo cáo chấm điểm.
+
+Gợi ý cho buổi đầu: vào bài 1 ở trang PDF 16, đọc một đoạn hội thoại, che phần tiếng Tây Ban Nha rồi nói lại theo gợi ý tiếng Anh. Chọn Phóng to hoặc xoay ngang màn hình khi đọc trên điện thoại.
