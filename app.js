@@ -1,3 +1,4 @@
+import {setupDrive} from './drive.js';
 import {validateBackup} from './backup.js';
 import {id,grade,newState,reviewNext,dueKeys,metrics,report,validateUpdate} from './engine.js';
 import {seal,unseal} from './transfer.js';
@@ -25,6 +26,7 @@ async function persist(candidate = state) {
   }
   state = candidate;
   committed = structuredClone(state);
+  drive.changed();
   $('storage').textContent = '✓ Đã lưu trên máy';
   return true;
 }
@@ -63,6 +65,68 @@ function takeLink() {
 let incoming = takeLink();
 const snapshot = () => ({kind:'academy-backup-v1',language_id:pack.language_id,
   pack_version:pack.pack_version,state});
+let driveMessage = 'Chưa kết nối Google Drive.';
+function driveStatus(message) {
+  driveMessage = message;
+  const pill = $('drive-pill');
+  if (pill) {
+    pill.hidden = false;
+    pill.textContent = message;
+  }
+  if ($('drive-message')) {
+    $('drive-message').textContent = message;
+    $('drive-connected').hidden = !drive.connected();
+    $('drive-setup').hidden = drive.connected();
+    $('drive-connect').hidden = !window.google?.accounts?.oauth2;
+  }
+}
+const drive = setupDrive({
+  snapshot,
+  validate: file => validateBackup(file,pack,lessons,knowledge),
+  empty: s => JSON.stringify(s) === JSON.stringify(newState(pack.lesson_ids)),
+  available: () => !!state && storageOK && !busy,
+  status:driveStatus,
+  describe:s => Object.keys(s.done).length+' bài, '+s.attempts.length+' lượt'+
+    (s.active?' · '+lessons[s.active.lessonId].goal_vi:'')+
+    (s.attempts.length?' · '+new Date(s.attempts.at(-1).occurred_at).toLocaleString('vi-VN'):''),
+  apply:async candidate => {
+    if (busy || $('answer')?.value || $('transfer-pass')?.value || $('in-link')?.value || pendingUpdate) return false;
+    busy = true;
+    try {
+      await replaceFromDevice(state,candidate);
+      state = candidate;
+      committed = structuredClone(state);
+      if (screen === 'coach') coach();
+      else home();
+      notice('Đã tải tiến độ từ Google Drive.');
+      return true;
+    } finally { busy = false; }
+  }
+});
+
+function drivePanel() {
+  return `<div class="card">
+    <h2>Đồng bộ Google Drive</h2>
+    <p id="drive-message" role="status">${esc(driveMessage)}</p>
+    <div id="drive-setup" ${drive.connected()?'hidden':''}>
+      <p>Dùng cùng tài khoản và Client ID trên hai máy. Chỉ cấp quyền cho vùng dữ liệu riêng của ứng dụng.</p>
+      <label for="drive-client">OAuth Client ID công khai</label>
+      <input class="answer" id="drive-client" value="${esc(drive.savedClient())}" autocomplete="off" placeholder="…apps.googleusercontent.com">
+      ${b('Chuẩn bị đăng nhập','drive-prepare','wide')}
+      <div id="drive-connect" ${window.google?.accounts?.oauth2?'':'hidden'}>${b('Kết nối Google Drive','drive-connect','primary wide')}</div>
+      <details><summary>Thiết lập lần đầu</summary>
+        <p>Tạo dự án tại <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud</a>, bật Google Drive API và thêm email của bạn vào Test users. Tạo OAuth Client loại Web application với Authorized JavaScript origins là <strong>${esc(location.origin)}</strong>.</p>
+        <p>Chỉ nhập Client ID. Không nhập Client Secret hay mật khẩu Google.</p>
+        <a href="./drive-setup.html" target="_blank" rel="noopener">Xem hướng dẫn từng bước</a>
+      </details>
+    </div>
+    <div id="drive-connected" ${drive.connected()?'':'hidden'}>
+      ${b('Đồng bộ ngay','drive-now','primary wide')}${b('Ngắt kết nối','drive-stop','wide')}
+    </div>
+    <p class="muted">Tự lưu sau khi gửi câu trả lời. Đợi “Đã đồng bộ Drive” trước khi tắt máy. Mở lại trang hoặc hết phiên cần kết nối lại. Nếu hai máy khác nhau, hãy sao lưu trước khi chọn bản giữ lại.</p>
+  </div>`;
+}
+
 const devicePanel = () => `<div class="card">
   <h2>Học trên máy khác</h2>
   <p>Chuyển tiến độ giữa điện thoại và máy tính. Tạo liên kết mới mỗi lần đổi máy. Chỉ chuyển câu đã gửi.</p>
@@ -102,6 +166,7 @@ async function receiveState(candidate) {
   committed = structuredClone(state);
   pendingUpdate = null;
   incoming = '';
+  drive.changed();
   $('storage').textContent = '✓ Đã lưu trên máy';
   home();
   notice('Đã nhận tiến độ. Khi đổi máy lần tới, hãy tạo liên kết mới.');
@@ -147,7 +212,7 @@ async function deviceAction(key) {
   await receiveState(candidate);
 }
 
-function coach(){screen='coach';const m=metrics(state.attempts);render(`${devicePanel()}<div class="stats"><div class="card"><strong>${Object.keys(state.done).length}/7</strong><small>Bài học</small></div><div class="card"><strong>${state.attempts.length}</strong><small>Lượt trả lời</small></div><div class="card"><strong>${dueKeys(state).length}</strong><small>Thẻ đến hạn</small></div></div><div class="card"><h2>Năng lực quan sát được</h2>${m.map(x=>`<div class="line row between"><span>${esc(label[x.skill])}</span><strong>${x.accuracy===null?'Chưa có dữ liệu':Math.round(x.accuracy*100)+'% ('+x.correct+'/'+x.eligible+')'}</strong></div>`).join('')}<small>Chỉ tính lượt đầu không gợi ý, loại trừ thẻ tự đánh giá; không phải điểm CEFR. Chưa đo nghe, nói hoặc trí nhớ dài hạn vì thiếu dữ liệu.</small></div><div class="card"><h2>AI Coach</h2><p>Xuất báo cáo, đính kèm trong ChatGPT và yêu cầu phân tích. Không cần API key.</p>${b('Xuất báo cáo JSON','export','primary wide')}<p class="muted">Báo cáo có câu trả lời của bạn, chỉ chia sẻ khi muốn.</p><label for="update">Nhập curriculum_update.json</label><input id="update" type="file" accept="application/json,.json"><div id="preview"></div><p class="muted">PoC chỉ áp dụng thứ tự bài; ngân sách và giới hạn từ mới được hiển thị nhưng chưa điều phối tự động.</p></div><div class="card"><h2>Sao lưu dữ liệu</h2>${b('Tải bản sao lưu','backup','wide')}<label for="restore">Khôi phục bản sao lưu</label><input id="restore" type="file" accept=".json,application/json"><p class="muted">Chỉ khôi phục bản sao lưu của ứng dụng này; tiến độ hiện tại sẽ bị thay thế sau xác nhận.</p></div>`);$('update').onchange=()=>action(async()=>{pendingUpdate=null;$('preview').textContent='';const f=$('update').files[0];if(!f)return;pendingUpdate=validateUpdate(JSON.parse(await f.text()),state,pack);$('preview').innerHTML=`<div class="card neutral"><strong>${esc(pendingUpdate.rationale)}</strong><p>Thứ tự: ${esc(pendingUpdate.lesson_order.join(' → '))}</p><p>Đề xuất tối đa ${pendingUpdate.new_items_cap} từ mới; ${esc(JSON.stringify(pendingUpdate.time_budget_minutes))}</p>${b('Áp dụng thứ tự bài','apply','primary wide')}</div>`});$('restore').onchange=()=>action(async()=>{const f=$('restore').files[0];if(!f)return;$('restore').value='';
+function coach(){screen='coach';const m=metrics(state.attempts);render(`${drivePanel()}${devicePanel()}<div class="stats"><div class="card"><strong>${Object.keys(state.done).length}/7</strong><small>Bài học</small></div><div class="card"><strong>${state.attempts.length}</strong><small>Lượt trả lời</small></div><div class="card"><strong>${dueKeys(state).length}</strong><small>Thẻ đến hạn</small></div></div><div class="card"><h2>Năng lực quan sát được</h2>${m.map(x=>`<div class="line row between"><span>${esc(label[x.skill])}</span><strong>${x.accuracy===null?'Chưa có dữ liệu':Math.round(x.accuracy*100)+'% ('+x.correct+'/'+x.eligible+')'}</strong></div>`).join('')}<small>Chỉ tính lượt đầu không gợi ý, loại trừ thẻ tự đánh giá; không phải điểm CEFR. Chưa đo nghe, nói hoặc trí nhớ dài hạn vì thiếu dữ liệu.</small></div><div class="card"><h2>AI Coach</h2><p>Xuất báo cáo, đính kèm trong ChatGPT và yêu cầu phân tích. Không cần API key.</p>${b('Xuất báo cáo JSON','export','primary wide')}<p class="muted">Báo cáo có câu trả lời của bạn, chỉ chia sẻ khi muốn.</p><label for="update">Nhập curriculum_update.json</label><input id="update" type="file" accept="application/json,.json"><div id="preview"></div><p class="muted">PoC chỉ áp dụng thứ tự bài; ngân sách và giới hạn từ mới được hiển thị nhưng chưa điều phối tự động.</p></div><div class="card"><h2>Sao lưu dữ liệu</h2>${b('Tải bản sao lưu','backup','wide')}<label for="restore">Khôi phục bản sao lưu</label><input id="restore" type="file" accept=".json,application/json"><p class="muted">Chỉ khôi phục bản sao lưu của ứng dụng này; tiến độ hiện tại sẽ bị thay thế sau xác nhận.</p></div>`);$('update').onchange=()=>action(async()=>{pendingUpdate=null;$('preview').textContent='';const f=$('update').files[0];if(!f)return;pendingUpdate=validateUpdate(JSON.parse(await f.text()),state,pack);$('preview').innerHTML=`<div class="card neutral"><strong>${esc(pendingUpdate.rationale)}</strong><p>Thứ tự: ${esc(pendingUpdate.lesson_order.join(' → '))}</p><p>Đề xuất tối đa ${pendingUpdate.new_items_cap} từ mới; ${esc(JSON.stringify(pendingUpdate.time_budget_minutes))}</p>${b('Áp dụng thứ tự bài','apply','primary wide')}</div>`});$('restore').onchange=()=>action(async()=>{const f=$('restore').files[0];if(!f)return;$('restore').value='';
 notice('');
 const candidate=validateBackup(JSON.parse(await f.text()),pack,lessons,knowledge);
 if(confirm('Thay thế tiến độ hiện tại?')){
@@ -157,8 +222,15 @@ if(confirm('Thay thế tiến độ hiện tại?')){
   notice('Đã khôi phục bản sao lưu.');
 }
 });}
-document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(['recover','send','receive','copy','paste'].includes(key))await deviceAction(key);else if(key==='say')speak(arg);else if(key==='speed'){rate=+arg;notice('Tốc độ '+arg+'×')}else if(key==='home')home();else if(key==='start')await start(arg);else if(key==='resume')resume();else if(key==='begin'){state.active.stage='quiz';await persist();quiz()}else if(key==='answer')await submit(arg);else if(key==='check')await submit($('answer')?.value??'');else if(key==='skip')await submit('',true);else if(key==='char'){const f=$('answer');f.setRangeText(arg,f.selectionStart,f.selectionEnd,'end');f.focus()}else if(key==='next')await next();else if(key==='ungrade'){const a=state.active,f=a.feedback,x=state.attempts.find(x=>x.attempt_id===f.attemptId);x.outcome='ungraded';f.outcome='ungraded';if(f.reviewKey){if(f.previousReview)state.reviews[f.reviewKey]=f.previousReview;else delete state.reviews[f.reviewKey]}await persist();quiz()}else if(key==='finish')await finish(arg);else if(key==='review')review();else if(key==='flip'){reviewFlip=true;reviewCard()}else if(key==='rate')await rateReview(arg==='yes');else if(key==='export'){const r=report(state,pack);state.reportIds.push(r.report_id);await persist();download('learning_report.json',r)}else if(key==='backup')download('academy_backup.json',{kind:'academy-backup-v1',pack_version:pack.pack_version,language_id:pack.language_id,state});else if(key==='apply'){if(!pendingUpdate)return;validateUpdate(pendingUpdate,state,pack);state.order=[...pendingUpdate.lesson_order];state.updates.push(pendingUpdate);const saved=await persist();pendingUpdate=null;coach();if(saved)notice('Đã áp dụng thứ tự bài. Các đề xuất khác chưa tự động thực thi.')}})});
-try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();if(incoming)coach();else home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
+document.addEventListener('click',e=>{const el=e.target.closest('button');if(!state||busy||!el||el.disabled)return;const nav=el.dataset.nav;if(nav){notice('');({home,review,words,coach})[nav]();return}const raw=el.dataset.act;if(!raw)return;const i=raw.indexOf(':'),key=i<0?raw:raw.slice(0,i),arg=i<0?'':raw.slice(i+1);action(async()=>{notice('');if(key==='drive-prepare'){
+  if(!storageOK)throw Error('Cần mở được bộ nhớ trên máy trước khi kết nối.');
+  await drive.prepare($('drive-client').value.trim());
+}
+else if(key==='drive-connect')drive.connect();
+else if(key==='drive-stop')drive.disconnect();
+else if(key==='drive-now'){setTimeout(drive.now,0);}
+else if(['recover','send','receive','copy','paste'].includes(key))await deviceAction(key);else if(key==='say')speak(arg);else if(key==='speed'){rate=+arg;notice('Tốc độ '+arg+'×')}else if(key==='home')home();else if(key==='start')await start(arg);else if(key==='resume')resume();else if(key==='begin'){state.active.stage='quiz';await persist();quiz()}else if(key==='answer')await submit(arg);else if(key==='check')await submit($('answer')?.value??'');else if(key==='skip')await submit('',true);else if(key==='char'){const f=$('answer');f.setRangeText(arg,f.selectionStart,f.selectionEnd,'end');f.focus()}else if(key==='next')await next();else if(key==='ungrade'){const a=state.active,f=a.feedback,x=state.attempts.find(x=>x.attempt_id===f.attemptId);x.outcome='ungraded';f.outcome='ungraded';if(f.reviewKey){if(f.previousReview)state.reviews[f.reviewKey]=f.previousReview;else delete state.reviews[f.reviewKey]}await persist();quiz()}else if(key==='finish')await finish(arg);else if(key==='review')review();else if(key==='flip'){reviewFlip=true;reviewCard()}else if(key==='rate')await rateReview(arg==='yes');else if(key==='export'){const r=report(state,pack);state.reportIds.push(r.report_id);await persist();download('learning_report.json',r)}else if(key==='backup')download('academy_backup.json',{kind:'academy-backup-v1',pack_version:pack.pack_version,language_id:pack.language_id,state});else if(key==='apply'){if(!pendingUpdate)return;validateUpdate(pendingUpdate,state,pack);state.order=[...pendingUpdate.lesson_order];state.updates.push(pendingUpdate);const saved=await persist();pendingUpdate=null;coach();if(saved)notice('Đã áp dụng thứ tự bài. Các đề xuất khác chưa tự động thực thi.')}})});
+try{[pack,knowledge,ext]=await Promise.all([get('manifest.json'),get('knowledge.json'),get('lesson_extensions.json')]);lessons=Object.fromEntries(await Promise.all(pack.lesson_ids.map(async k=>[k,await get('lessons/'+k+'.json')])));try{await openStore();state=await readState()||newState(pack.lesson_ids);committed=structuredClone(state);storageOK=true;$('storage').textContent='✓ Lưu trên máy';navigator.storage?.persist?.().catch(()=>{})}catch(e){state=newState(pack.lesson_ids);notice('Không mở được kho dữ liệu. Tiến độ chỉ tồn tại trong phiên.');$('storage').textContent='⚠ Chưa lưu'}window.speechSynthesis?.addEventListener('voiceschanged',refreshVoices);refreshVoices();if(drive.savedClient())driveStatus('Drive chưa kết nối · Mở Tiến độ để đăng nhập lại');if(incoming)coach();else home()}catch(e){render('<div class="card"><h2>Không thể mở giáo trình</h2><p>'+esc(e.message)+'</p><p>Chạy qua HTTP(S), không mở file HTML trực tiếp.</p></div>');$('storage').textContent='Lỗi tải'}
 
 window.addEventListener('hashchange', () => {
   const value = takeLink();

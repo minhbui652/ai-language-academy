@@ -43,3 +43,10 @@ Both widths passed on 1be942a with Python 3.12, Playwright 1.62.0 and jsonschema
 - PASS `npm test` 8/8 including Unicode round trip, randomized encryption, wrong password, minimum length and tamper rejection.
 - PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Both include isolated 1200 px and 360 px contexts. Test a link after one answer, wrong password, receive, reload, submit on phone, paste back, confirm two attempts, undo and reload to one attempt.
 - NOT RUN physical devices, third-party messenger URL limits or native clipboard permissions.
+
+## Drive synchronization — 2026-12-13
+
+- PASS `npm test` (9/9) and `for file in *.js; do node --check "$file"; done`.
+- PASS `WIDTH=360 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py` and `WIDTH=390 CHROMIUM_PATH=/usr/bin/chromium python tests/browser_test.py`. Each runs the full pilot, encrypted handoff and additional desktop/mobile contexts with mocked Identity Services and Drive HTTP responses.
+- PASS simulated Drive appDataFolder create, update, download after source closed, return to original browser, HTTP 503 and conflicting offline work, explicit resolution and HTTP 401 with local data retained.
+- BLOCKED real Google authorization and storage round trip until a dedicated OAuth Web client and user consent are available. No Google credentials or personal history entered in tests. Android hardware NOT RUN.

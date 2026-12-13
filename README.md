@@ -21,10 +21,10 @@ Use one tab and the same browser profile. Start with **Ôn trước** if shown, 
 
 ## Scope
 - Direct click and Enter typed answer; missing stress marks receive feedback, with stricter checks for contrastive accents (sí/si, té/te) and ñ. Alternatives limited to authored answers; user can mark an unmatched answer ungraded for Coach review.
-- IndexedDB: attempts, in-progress lesson, reviews, lesson order. Storage is per browser and origin, not synced. Backup/export before browser data removal or changing origin.
+- IndexedDB: attempts, in-progress lesson, reviews, lesson order. Storage is per browser and origin. Optional Drive synchronization requires an explicit connection. Backup/export before browser data removal or changing origin.
 - Pronunciation: device Web Speech API, selects available Spanish voice, prefers es-MX. No audio if no Spanish voice, no scored listening or pronunciation. No claim that TTS sounds natural.
 - AI: export report following schema v1.0, share privately in the project coaching conversation if desired, ask to analyze and create curriculum_update.json (attach schema in data folder). Import checks IDs, version, report linkage, order, budget and cap; applies only order. Time/cap recommendations shown, not automatically enforced. Existing pack only; cannot import new exercises yet.
-- Interim simple SRS; not FSRS. No Google Drive integration, PWA offline caching, cross-device sync, sentence builder, automatic adaptive planner, or microphone yet.
+- Interim simple SRS; not FSRS. No PWA offline caching, sentence builder, automatic adaptive planner, or microphone yet.
 - Technical preview tested in Chromium mobile emulation at 360 and 390 px; Android and audible playback not verified. Content language/IPA not independently reviewed.
 
 ## Tests
@@ -44,3 +44,9 @@ Use one tab and the same browser profile. Start with **Ôn trước** if shown, 
 5. Nếu nhận nhầm, dùng **Khôi phục sau khi đổi máy** trên máy nhận. Trình duyệt giữ một bản trước lần nhận gần nhất.
 
 Liên kết không tự hết hạn. Người có cả liên kết và mật khẩu có thể đọc tiến độ. Nếu ứng dụng nhắn tin cắt liên kết dài, dùng bản sao lưu JSON qua kênh riêng tư. Tệp JSON không mã hóa.
+
+## Google Drive · đồng bộ tự động trong phiên
+
+[Xem hướng dẫn thiết lập](https://minhbui652.github.io/ai-language-academy/drive-setup.html). Cần một Google Cloud Web Client ID của riêng bạn và quyền drive.appdata. Mở **Tiến độ → Đồng bộ Google Drive** trên máy có dữ liệu trước. Kết nối lần lượt với cùng tài khoản và cùng Client ID. Đợi “Đã đồng bộ Drive” trước khi tắt máy. Sau khi trang đóng hoặc phiên hết hạn, cần kết nối lại. Chỉ Client ID được ghi nhớ, không lưu token đăng nhập.
+
+Bản sao trên Drive chứa tiến độ và câu trả lời dạng JSON trong vùng riêng của ứng dụng. Không chia sẻ công khai, không mã hóa đầu cuối. Khi hai máy cùng học ngoại tuyến, sao lưu trước khi chọn bản giữ lại. Mỗi trình duyệt có một tệp riêng. Ngắt kết nối dừng đồng bộ, không xóa tệp. Dùng một tab học trên mỗi thiết bị.

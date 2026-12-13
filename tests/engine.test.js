@@ -29,3 +29,12 @@ test('device payload rejects tampering, short passwords and wrong keys', async (
   const changed = encrypted.slice(0,50)+(encrypted[50]==='A'?'B':'A')+encrypted.slice(51);
   await assert.rejects(unseal(changed,password));
 });
+
+import {heads,mergeClocks} from '../drive.js';
+test('Drive preserves concurrent branches until a common successor exists', () => {
+  const a={clock:{pc:1}}, b={clock:{pc:1,phone:1}}, c={clock:{pc:2}};
+  assert.deepEqual(heads([a,b,c]),[b,c]);
+  const d={clock:{...mergeClocks([a,b,c]),phone:2}};
+  assert.deepEqual(heads([a,b,c,d]),[d]);
+  assert.equal(heads([{clock:{pc:1}},{clock:{pc:1}}]).length,2);
+});

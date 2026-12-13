@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiết lập Google Drive · Language Academy</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <section class="card hero">
+    <p class="eyebrow">Language Academy · Hướng dẫn</p>
+    <h1>Học tiếp trên máy khác</h1>
+    <p>Tạo một mã ứng dụng Google trên máy tính. Dùng lại mã này cho điện thoại và các trình duyệt khác.</p>
+  </section>
+  <section class="card">
+    <h2>1. Tạo dự án riêng</h2>
+    <p>Đăng nhập <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud Console</a>. Chọn New Project, đặt tên Language Academy và nhấn Create. Chọn đúng dự án vừa tạo. Không cần mua dịch vụ hay bật thanh toán.</p>
+    <p>Mở <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Google Drive API</a> và nhấn Enable.</p>
+  </section>
+  <section class="card">
+    <h2>2. Chỉ cho tài khoản của bạn dùng</h2>
+    <p>Vào <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> → Get started. Nhập tên ứng dụng, email hỗ trợ và email liên hệ của bạn. Chọn External nếu dùng Gmail cá nhân. Hoàn tất phần xác nhận.</p>
+    <p>Vào Audience → Test users → Add users. Thêm email Google bạn sẽ dùng trên cả hai thiết bị, rồi Save. Giữ ứng dụng ở chế độ Testing.</p>
+    <p>Trong Data Access → Add or remove scopes, chọn đúng quyền dưới đây, rồi Update và Save. Quyền này dành cho vùng dữ liệu riêng của ứng dụng.</p>
+    <code>https://www.googleapis.com/auth/drive.appdata</code>
+  </section>
+  <section class="card">
+    <h2>3. Tạo Client ID</h2>
+    <p>Vào <a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">Clients</a> → Create client → Web application. Đặt tên Academy Web.</p>
+    <p>Trong Authorized JavaScript origins, nhấn Add URI và nhập chính xác</p>
+    <strong>https://minhbui652.github.io</strong>
+    <p>Không thêm dấu / ở cuối hay tên repository. Để trống Authorized redirect URIs. Nhấn Create và sao chép Client ID kết thúc bằng <code>.apps.googleusercontent.com</code>.</p>
+    <p>Không gửi Client Secret, mật khẩu, token hay tệp thông tin xác thực cho bất kỳ ai.</p>
+  </section>
+  <section class="card">
+    <h2>4. Kết nối theo thứ tự</h2>
+    <p>Trước tiên mở máy đang có tiến độ. Nếu cả hai máy đã có dữ liệu, tải bản sao lưu riêng từng máy trước khi tiếp tục.</p>
+    <p>Vào Tiến độ → Đồng bộ Google Drive. Dán Client ID, nhấn Chuẩn bị đăng nhập rồi Kết nối Google Drive. Đăng nhập tài khoản thử nghiệm, kiểm tra quyền và xác nhận. Đợi “Đã đồng bộ Drive” trước khi đóng máy.</p>
+    <p>Lặp lại với cùng Client ID và tài khoản trên máy còn lại. Sau khi kết nối, bài đang học có thể tiếp tục từ câu đã gửi gần nhất. Nếu xuất hiện xung đột, hủy để sao lưu trước khi chọn bản giữ lại.</p>
+    <p>Trình duyệt nhớ Client ID, còn phiên Google chỉ giữ trong bộ nhớ. Kết nối lại sau khi tải lại trang hoặc hết phiên. Nhấn Đồng bộ ngay khi cần kiểm tra trước khi đổi máy.</p>
+    <p>Nếu gặp lỗi origin_mismatch, kiểm tra mục Authorized JavaScript origins rồi đợi vài phút. Với access_denied, kiểm tra Test users và tài khoản đã chọn. Trình duyệt cần cho phép cửa sổ đăng nhập Google.</p>
+  </section>
+  <p><a href="./">Về trang học</a></p>
+</main>
+</body>
+</html>

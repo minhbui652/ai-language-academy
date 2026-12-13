@@ -40,3 +40,11 @@ Prioritize real Android keyboard, audio and reload checks, multi-tab conflict pr
 Keep IndexedDB as primary storage. Explicit encrypted snapshots work across browsers without a backend or OAuth. The app compresses v1 backups and uses PBKDF2-SHA256 (600,000 rounds, random 16-byte salt) and AES-256-GCM (random 12-byte IV). Only ciphertext and crypto parameters appear in the URL fragment, removed from the current address on import. No key is persisted by the app. A messaging provider may see the encrypted link. Use a strong unique passphrase.
 
 Validate before confirmation. Store one recovery point and replace progress in the same IndexedDB transaction, checking for concurrent changes first. No background sync, history merge or password recovery. Keep one active device and one tab. Cloud authentication remains separate.
+
+## Optional Google Drive synchronization
+
+Use Google Identity Services token flow with drive.appdata only. The Web client ID is supplied in the browser. Load the Google client only after explicit setup. Keep access tokens in memory. Per-account local baselines use the Drive permission ID. No backend, refresh token, client secret, recording or sharing link is required. This supersedes the original Drive deferral.
+
+Save locally first. Debounce pushes after committed progress, check on reconnect, tab visibility and every minute while authorized. No background guarantee after closing the page. One appDataFolder JSON file per browser with version vectors avoids overwriting another device's file. Divergent histories require explicit selection. Do not infer a winner from timestamps. A validated incoming snapshot replaces local progress with one recovery point. The encrypted transfer option is independent and remains available offline from Google.
+
+Limitations include manual reconnection, one active tab per browser, full snapshot reads, no automatic merging of divergent answers, no remote file cleanup, and no live Google account verification yet. Public Pages shares its origin with other projects under the same host. Only use a trusted origin and a dedicated client.
