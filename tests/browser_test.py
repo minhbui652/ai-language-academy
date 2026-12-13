@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 site = TemporaryDirectory()
 project = Path(site.name) / 'ai-language-academy'
 project.mkdir()
-for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', 'backup.js', 'transfer.js', '.nojekyll'):
+for name in ('index.html', 'style.css', 'app.js', 'engine.js', 'storage.js', 'backup.js', 'transfer.js', 'drive.js', 'drive-setup.html', '.nojekyll'):
     shutil.copyfile(ROOT / name, project / name)
 shutil.copytree(ROOT / 'data', project / 'data')
 server = ThreadingHTTPServer(('127.0.0.1', 0), partial(SimpleHTTPRequestHandler, directory=site.name))
@@ -109,6 +109,8 @@ try:
   run_pilot(pilot.new_page(),ROOT,page.url)
   from transfer_test import transfer_test
   transfer_test(browser,page.url)
+  from drive_test import drive_test
+  drive_test(browser,page.url)
   browser.close()
 finally:
  server.shutdown();server.server_close();site.cleanup()
