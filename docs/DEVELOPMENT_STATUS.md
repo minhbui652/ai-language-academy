@@ -52,3 +52,7 @@ Limitations include manual reconnection, one active tab per browser, full snapsh
 ## FSI reference library
 
 Four complete original FSI student texts live under books/fsi alongside provenance and checksums. Use the bundled PDF.js browser worker and codecs only on demand. Pagination follows PDF positions including covers. Read-only scanned pages are supplementary to the pilot, without separate recordings. The reader retains the last successfully rendered page of each volume and 30 distinct recent positions. Opening a page is not evidence of learning or completion. The optional reading field travels in validated private snapshots (including Drive), never in the learning report or source repository. Existing v1 snapshots remain compatible. Reading in an external PDF app cannot update the website.
+
+## Whole-page reading
+
+Fit one PDF page within the available viewport, preserving its aspect ratio. Use outer thirds for page turns and the centre to toggle controls. Request native fullscreen on demand with a viewport fallback. Keep page history and sync formats unchanged.
