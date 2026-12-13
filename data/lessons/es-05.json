@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-05",
+  "goal_vi": "Nói sở thích",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "me-gusta",
+      "target": "Me gusta",
+      "meaning_vi": "Tôi thích",
+      "english_bridge": "I like",
+      "pronunciation": {
+        "ipa": "/me ˈɡusta/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu của gusta."
+      }
+    },
+    {
+      "id": "no-me-gusta",
+      "target": "No me gusta",
+      "meaning_vi": "Tôi không thích",
+      "english_bridge": "I do not like",
+      "pronunciation": {
+        "ipa": "/no me ˈɡusta/",
+        "locale": "es-MX",
+        "note_vi": "No đứng trước me gusta."
+      }
+    },
+    {
+      "id": "te",
+      "target": "Té",
+      "meaning_vi": "Trà",
+      "english_bridge": "Tea",
+      "pronunciation": {
+        "ipa": "/te/",
+        "locale": "es-MX",
+        "note_vi": "Dấu viết phân biệt té và te."
+      }
+    },
+    {
+      "id": "viajar",
+      "target": "Viajar",
+      "meaning_vi": "Đi du lịch",
+      "english_bridge": "To travel",
+      "pronunciation": {
+        "ipa": "/bjaˈxaɾ/",
+        "locale": "es-MX",
+        "note_vi": "J là âm xát; nhấn âm cuối."
+      }
+    },
+    {
+      "id": "quiero",
+      "target": "Quiero",
+      "meaning_vi": "Tôi muốn",
+      "english_bridge": "I want",
+      "pronunciation": {
+        "ipa": "/ˈkjeɾo/",
+        "locale": "es-MX",
+        "note_vi": "U không phát âm trong qui."
+      }
+    },
+    {
+      "id": "agua",
+      "target": "Agua",
+      "meaning_vi": "Nước",
+      "english_bridge": "Water",
+      "pronunciation": {
+        "ipa": "/ˈaɡwa/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-05-q01",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "quiero"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi muốn",
+      "accepted_answers": [
+        "Quiero"
+      ],
+      "feedback_vi": "Quiero — Tôi muốn",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "agua"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Nước",
+      "accepted_answers": [
+        "Agua"
+      ],
+      "feedback_vi": "Agua — Nước",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "me-gusta"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Me gusta",
+      "accepted_answers": [
+        "Tôi thích"
+      ],
+      "feedback_vi": "Tôi thích",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-gusta"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi thích",
+      "accepted_answers": [
+        "Me gusta"
+      ],
+      "feedback_vi": "Me gusta — Tôi thích",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "no-me-gusta"
+      ],
+      "prompt_vi": "Chọn nghĩa của: No me gusta",
+      "accepted_answers": [
+        "Tôi không thích"
+      ],
+      "feedback_vi": "Tôi không thích",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "no-me-gusta"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi không thích",
+      "accepted_answers": [
+        "No me gusta"
+      ],
+      "feedback_vi": "No me gusta — Tôi không thích",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "te"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Té",
+      "accepted_answers": [
+        "Trà"
+      ],
+      "feedback_vi": "Trà",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "te"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Trà",
+      "accepted_answers": [
+        "Té"
+      ],
+      "feedback_vi": "Té — Trà",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q09",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "viajar"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Viajar",
+      "accepted_answers": [
+        "Đi du lịch"
+      ],
+      "feedback_vi": "Đi du lịch",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q10",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "viajar"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Đi du lịch",
+      "accepted_answers": [
+        "Viajar"
+      ],
+      "feedback_vi": "Viajar — Đi du lịch",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q11",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "no-me-gusta",
+        "te"
+      ],
+      "prompt_vi": "Tôi không thích trà.",
+      "accepted_answers": [
+        "No me gusta el té",
+        "A mí no me gusta el té"
+      ],
+      "feedback_vi": "Một cách trả lời: No me gusta el té. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    },
+    {
+      "id": "es-05-q12",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-gusta",
+        "viajar"
+      ],
+      "prompt_vi": "Tôi thích đi du lịch.",
+      "accepted_answers": [
+        "Me gusta viajar",
+        "A mí me gusta viajar"
+      ],
+      "feedback_vi": "Một cách trả lời: Me gusta viajar. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}

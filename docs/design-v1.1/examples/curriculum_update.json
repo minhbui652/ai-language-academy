@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "update_id": "demo-update-01",
+  "source_report_id": "demo-report-01",
+  "base_pack_version": "0.1.0",
+  "language_id": "es",
+  "rationale": "Ví dụ: tăng ôn tập vì truy hồi còn yếu; chưa có dữ liệu nghe đủ để kết luận.",
+  "lesson_order": [
+    "es-01",
+    "es-02"
+  ],
+  "time_budget_minutes": {
+    "review": 4,
+    "input": 4,
+    "language_focus": 1,
+    "production": 4,
+    "assessment": 2
+  },
+  "new_items_cap": 3
+}

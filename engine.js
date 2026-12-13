@@ -1,0 +1,21 @@
+export const SKILLS=['recognition','recall','listening','production','delayed_recall','speaking_self_report'];
+export const id=()=>globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(36).slice(2)}`;
+export const normalize=s=>String(s??'').normalize('NFC').toLocaleLowerCase('es').replace(/[¿?¡!.,;:]/g,'').trim().replace(/\s+/g,' ');
+// Ignore acute stress marks for a beginner recall score, but never conflate ñ/n or ü/u.
+export const stressless=s=>normalize(s).replace(/[áéíóú]/g,c=>({'á':'a','é':'e','í':'i','ó':'o','ú':'u'}[c]));
+// Preserve diacritical accents that distinguish Spanish words (QA T05).
+const contrastive = new Set(['si','el','tu','mi','te','se','de','mas','aun']);
+function stressVariant(answer, expected) {
+  if (stressless(answer) !== stressless(expected)) return false;
+  const words = normalize(expected).split(' ');
+  return answer.split(' ').every((word, i) =>
+    word === words[i] || !contrastive.has(stressless(word)));
+}
+export function grade(answer,accepted){const n=normalize(answer);if(!n)return {outcome:'ungraded',accent:false};if(accepted.some(x=>normalize(x)===n))return {outcome:'correct',accent:false};if(accepted.some(x=>stressVariant(n,x)))return {outcome:'correct',accent:true};return {outcome:'incorrect',accent:false};}
+export function newState(order){return {version:1,attempts:[],reviews:{},done:{},order:[...order],reportIds:[],updates:[],active:null};}
+// Interim PoC scheduler, explicitly NOT FSRS. Only unassisted recall/flashcard reviews update it.
+export function reviewNext(old,known,now=Date.now()){const level=known?Math.min((old?.level??0)+1,6):0;return {level,due:now+(known?[0,1,3,7,14,30,60][level]*86400000:600000),last:now};}
+export const dueKeys=(state,now=Date.now())=>Object.keys(state.reviews).filter(k=>state.reviews[k].due<=now).sort((a,b)=>state.reviews[a].due-state.reviews[b].due);
+export function metrics(attempts){return SKILLS.map(skill=>{const a=attempts.filter(x=>x.skill===skill&&x.first_attempt&&!x.hint_used&&['correct','incorrect'].includes(x.outcome));const correct=a.filter(x=>x.outcome==='correct').length;return {skill,correct,eligible:a.length,accuracy:a.length?correct/a.length:null};});}
+export function report(state,pack,now=new Date().toISOString()){return {schema_version:'1.0',report_id:id(),created_at:now,cutoff_at:now,language_id:pack.language_id,pack_version:pack.pack_version,target_minutes:15,metrics:metrics(state.attempts),attempts:state.attempts,due_reviews:dueKeys(state,Date.parse(now)).length,notes:['Technical PoC; no scored listening or pronunciation.','Accepted answers are finite; unmatched valid answers may be ungraded by user.','Review scheduler is provisional, not FSRS.','Speaking self-report is not a proficiency score.','Delayed recall is measured only on eligible review after at least seven days.']};}
+export function validateUpdate(u,state,pack){const fail=m=>{throw Error(m)};const keys=['schema_version','update_id','source_report_id','base_pack_version','language_id','rationale','lesson_order','time_budget_minutes','new_items_cap'];if(!u||typeof u!=='object'||Object.keys(u).length!==keys.length||keys.some(k=>!(k in u)))fail('Sai cấu trúc curriculum_update');if(u.schema_version!=='1.0'||u.language_id!==pack.language_id||u.base_pack_version!==pack.pack_version)fail('Sai ngôn ngữ hoặc phiên bản');for(const k of ['update_id','source_report_id','rationale'])if(typeof u[k]!=='string'||!u[k].trim())fail('Thiếu '+k);if(!state.reportIds.includes(u.source_report_id))fail('Không khớp báo cáo đã xuất trên thiết bị này');if(state.updates.some(x=>x.update_id===u.update_id))fail('Bản cập nhật đã áp dụng');if(!Array.isArray(u.lesson_order)||u.lesson_order.length!==pack.lesson_ids.length||new Set(u.lesson_order).size!==u.lesson_order.length||u.lesson_order.some(x=>!pack.lesson_ids.includes(x)))fail('Phải chứa đủ 7 ID bài học, không trùng');const fields=['review','input','language_focus','production','assessment'];const t=u.time_budget_minutes;if(!t||Object.keys(t).length!==5||fields.some(k=>!Number.isInteger(t[k])||t[k]<0)||fields.reduce((s,k)=>s+t[k],0)!==15)fail('Ngân sách phải là 15 phút');if(!Number.isInteger(u.new_items_cap)||u.new_items_cap<0||u.new_items_cap>5)fail('Giới hạn từ mới 0–5');return u;}

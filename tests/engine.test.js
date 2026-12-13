@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {grade,reviewNext,dueKeys,metrics,newState,validateUpdate} from '../engine.js';
+test('case punctuation and accent accepted, ñ preserved',()=>{assert.equal(grade('  hola! ',['Hola']).outcome,'correct');assert.deepEqual(grade('como estas',['¿Cómo estás?']),{outcome:'correct',accent:true});assert.equal(grade('ano',['año']).outcome,'incorrect');assert.equal(grade('',['Hola']).outcome,'ungraded')});
+test('multiple accepted answers',()=>assert.equal(grade('Mi nombre es Minh',['Me llamo Minh','Mi nombre es Minh']).outcome,'correct'));
+test('provisional scheduling',()=>{const t=1e9;assert.equal(reviewNext(null,true,t).due,t+864e5);assert.equal(reviewNext({level:5},false,t).due,t+600000);assert.deepEqual(dueKeys({reviews:{a:{due:t},b:{due:t+1}}},t),['a'])});
+test('metrics exclude technical failures and hints',()=>{const x={skill:'recall',first_attempt:true,hint_used:false,outcome:'correct'};let m=metrics([x,{...x,outcome:'technical_error'},{...x,hint_used:true}]);assert.equal(m.find(x=>x.skill==='recall').eligible,1);assert.equal(m.find(x=>x.skill==='listening').accuracy,null)});
+test('update validation',()=>{const pack={language_id:'es',pack_version:'0.1.0',lesson_ids:['a','b']},s=newState(pack.lesson_ids);s.reportIds=['r'];const u={schema_version:'1.0',update_id:'u',source_report_id:'r',base_pack_version:'0.1.0',language_id:'es',rationale:'test',lesson_order:['b','a'],time_budget_minutes:{review:3,input:4,language_focus:2,production:4,assessment:2},new_items_cap:5};assert.equal(validateUpdate(u,s,pack),u);assert.throws(()=>validateUpdate({...u,source_report_id:'bad'},s,pack));assert.throws(()=>validateUpdate({...u,lesson_order:['a','a']},s,pack));assert.throws(()=>validateUpdate({...u,new_items_cap:6},s,pack))});
+test('contrastive accents require an explicit variant', () => {
+  for (const [answer, expected] of [['si','sí'],['el viene','él viene'],['tú casa','tu casa']]) {
+    assert.equal(grade(answer,[expected]).outcome,'incorrect');
+  }
+  assert.equal(grade('SI',['sí','si']).outcome,'correct');
+});

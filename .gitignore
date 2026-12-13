@@ -1,0 +1,16 @@
+learning_report*.json
+academy_backup*.json
+node_modules/
+__pycache__/
+tests/home-preview.png
+.env*
+
+# Only shipped contracts and synthetic design fixtures
+!/data/learning_report.schema.json
+!/docs/design-v1.1/contracts/learning_report.schema.json
+!/docs/design-v1.1/examples/learning_report.json
+
+curriculum_update*.json
+!**/curriculum_update.schema.json
+!/docs/design-v1.1/examples/curriculum_update.json
+learning_report*.md
