@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-06",
+  "goal_vi": "Yêu cầu nhắc lại",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "no-entiendo",
+      "target": "No entiendo",
+      "meaning_vi": "Tôi không hiểu",
+      "english_bridge": "I do not understand",
+      "pronunciation": {
+        "ipa": "/no enˈtjendo/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm tiết tien."
+      }
+    },
+    {
+      "id": "puedes-repetir",
+      "target": "¿Puedes repetir?",
+      "meaning_vi": "Bạn có thể nhắc lại không?",
+      "english_bridge": "Can you repeat?",
+      "pronunciation": {
+        "ipa": "/ˈpwedes repeˈtiɾ/",
+        "locale": "es-MX",
+        "note_vi": "R đầu repetir rung; nhấn tir."
+      }
+    },
+    {
+      "id": "mas-despacio",
+      "target": "Más despacio",
+      "meaning_vi": "Chậm hơn",
+      "english_bridge": "More slowly",
+      "pronunciation": {
+        "ipa": "/mas desˈpasjo/",
+        "locale": "es-MX",
+        "note_vi": "C trước i đọc như s ở Mexico."
+      }
+    },
+    {
+      "id": "hablo",
+      "target": "Hablo",
+      "meaning_vi": "Tôi nói",
+      "english_bridge": "I speak",
+      "pronunciation": {
+        "ipa": "/ˈablo/",
+        "locale": "es-MX",
+        "note_vi": "H câm."
+      }
+    },
+    {
+      "id": "me-gusta",
+      "target": "Me gusta",
+      "meaning_vi": "Tôi thích",
+      "english_bridge": "I like",
+      "pronunciation": {
+        "ipa": "/me ˈɡusta/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu của gusta."
+      }
+    },
+    {
+      "id": "no-me-gusta",
+      "target": "No me gusta",
+      "meaning_vi": "Tôi không thích",
+      "english_bridge": "I do not like",
+      "pronunciation": {
+        "ipa": "/no me ˈɡusta/",
+        "locale": "es-MX",
+        "note_vi": "No đứng trước me gusta."
+      }
+    },
+    {
+      "id": "por-favor",
+      "target": "Por favor",
+      "meaning_vi": "Làm ơn",
+      "english_bridge": "Please",
+      "pronunciation": {
+        "ipa": "/poɾ faˈboɾ/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm cuối của favor."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-06-q01",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "me-gusta"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi thích",
+      "accepted_answers": [
+        "Me gusta"
+      ],
+      "feedback_vi": "Me gusta — Tôi thích",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "no-me-gusta"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi không thích",
+      "accepted_answers": [
+        "No me gusta"
+      ],
+      "feedback_vi": "No me gusta — Tôi không thích",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "no-entiendo"
+      ],
+      "prompt_vi": "Chọn nghĩa của: No entiendo",
+      "accepted_answers": [
+        "Tôi không hiểu"
+      ],
+      "feedback_vi": "Tôi không hiểu",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "no-entiendo"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi không hiểu",
+      "accepted_answers": [
+        "No entiendo"
+      ],
+      "feedback_vi": "No entiendo — Tôi không hiểu",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "puedes-repetir"
+      ],
+      "prompt_vi": "Chọn nghĩa của: ¿Puedes repetir?",
+      "accepted_answers": [
+        "Bạn có thể nhắc lại không?"
+      ],
+      "feedback_vi": "Bạn có thể nhắc lại không?",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "puedes-repetir"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn có thể nhắc lại không?",
+      "accepted_answers": [
+        "¿Puedes repetir?"
+      ],
+      "feedback_vi": "¿Puedes repetir? — Bạn có thể nhắc lại không?",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "mas-despacio"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Más despacio",
+      "accepted_answers": [
+        "Chậm hơn"
+      ],
+      "feedback_vi": "Chậm hơn",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "mas-despacio"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Chậm hơn",
+      "accepted_answers": [
+        "Más despacio"
+      ],
+      "feedback_vi": "Más despacio — Chậm hơn",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q09",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "hablo"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Hablo",
+      "accepted_answers": [
+        "Tôi nói"
+      ],
+      "feedback_vi": "Tôi nói",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q10",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "hablo"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi nói",
+      "accepted_answers": [
+        "Hablo"
+      ],
+      "feedback_vi": "Hablo — Tôi nói",
+      "media_id": null
+    },
+    {
+      "id": "es-06-q11",
+      "skill": "production",
+      "type": "typed",
+      "knowledge_ids": [
+        "mas-despacio",
+        "por-favor"
+      ],
+      "prompt_vi": "Chậm hơn, làm ơn.",
+      "accepted_answers": [
+        "Más despacio, por favor",
+        "Por favor, más despacio"
+      ],
+      "feedback_vi": "Một cách trả lời: Más despacio, por favor. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}

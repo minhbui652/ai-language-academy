@@ -1,0 +1,273 @@
+{
+  "schema_version": "1.1",
+  "pack_version": "0.1.0",
+  "language_id": "es",
+  "id": "es-02",
+  "goal_vi": "Hỏi thăm",
+  "status": "draft",
+  "knowledge": [
+    {
+      "id": "buenos-dias",
+      "target": "Buenos días",
+      "meaning_vi": "Chào buổi sáng",
+      "english_bridge": "Good morning",
+      "pronunciation": {
+        "ipa": "/ˈbwenos ˈdias/",
+        "locale": "es-MX",
+        "note_vi": "Días có hai âm tiết."
+      }
+    },
+    {
+      "id": "como-estas",
+      "target": "¿Cómo estás?",
+      "meaning_vi": "Bạn khỏe không?",
+      "english_bridge": "How are you?",
+      "pronunciation": {
+        "ipa": "/ˈkomo esˈtas/",
+        "locale": "es-MX",
+        "note_vi": "Nhấn âm đầu cómo và âm cuối estás."
+      }
+    },
+    {
+      "id": "estoy-bien",
+      "target": "Estoy bien",
+      "meaning_vi": "Tôi khỏe",
+      "english_bridge": "I am fine",
+      "pronunciation": {
+        "ipa": "/esˈtoj bjen/",
+        "locale": "es-MX",
+        "note_vi": "Bien có một âm tiết."
+      }
+    },
+    {
+      "id": "hasta-luego",
+      "target": "Hasta luego",
+      "meaning_vi": "Hẹn gặp lại",
+      "english_bridge": "See you later",
+      "pronunciation": {
+        "ipa": "/ˈasta ˈlweɡo/",
+        "locale": "es-MX",
+        "note_vi": "H câm."
+      }
+    },
+    {
+      "id": "y-tu",
+      "target": "¿Y tú?",
+      "meaning_vi": "Còn bạn?",
+      "english_bridge": "And you?",
+      "pronunciation": {
+        "ipa": "/i ˈtu/",
+        "locale": "es-MX",
+        "note_vi": "Y đứng riêng đọc như nguyên âm i."
+      }
+    },
+    {
+      "id": "hola",
+      "target": "Hola",
+      "meaning_vi": "Xin chào",
+      "english_bridge": "Hello",
+      "pronunciation": {
+        "ipa": "/ˈola/",
+        "locale": "es-MX",
+        "note_vi": "H câm; nhấn âm đầu."
+      }
+    },
+    {
+      "id": "gracias",
+      "target": "Gracias",
+      "meaning_vi": "Cảm ơn",
+      "english_bridge": "Thank you",
+      "pronunciation": {
+        "ipa": "/ˈɡɾasjas/",
+        "locale": "es-MX",
+        "note_vi": "C trước i đọc như s ở Mexico."
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "es-02-q01",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "hola"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Xin chào",
+      "accepted_answers": [
+        "Hola"
+      ],
+      "feedback_vi": "Hola — Xin chào",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q02",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "gracias"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Cảm ơn",
+      "accepted_answers": [
+        "Gracias"
+      ],
+      "feedback_vi": "Gracias — Cảm ơn",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q03",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "buenos-dias"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Buenos días",
+      "accepted_answers": [
+        "Chào buổi sáng"
+      ],
+      "feedback_vi": "Chào buổi sáng",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q04",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "buenos-dias"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Chào buổi sáng",
+      "accepted_answers": [
+        "Buenos días"
+      ],
+      "feedback_vi": "Buenos días — Chào buổi sáng",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q05",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "como-estas"
+      ],
+      "prompt_vi": "Chọn nghĩa của: ¿Cómo estás?",
+      "accepted_answers": [
+        "Bạn khỏe không?"
+      ],
+      "feedback_vi": "Bạn khỏe không?",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q06",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "como-estas"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Bạn khỏe không?",
+      "accepted_answers": [
+        "¿Cómo estás?"
+      ],
+      "feedback_vi": "¿Cómo estás? — Bạn khỏe không?",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q07",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "estoy-bien"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Estoy bien",
+      "accepted_answers": [
+        "Tôi khỏe"
+      ],
+      "feedback_vi": "Tôi khỏe",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q08",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "estoy-bien"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Tôi khỏe",
+      "accepted_answers": [
+        "Estoy bien"
+      ],
+      "feedback_vi": "Estoy bien — Tôi khỏe",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q09",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "hasta-luego"
+      ],
+      "prompt_vi": "Chọn nghĩa của: Hasta luego",
+      "accepted_answers": [
+        "Hẹn gặp lại"
+      ],
+      "feedback_vi": "Hẹn gặp lại",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q10",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "hasta-luego"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Hẹn gặp lại",
+      "accepted_answers": [
+        "Hasta luego"
+      ],
+      "feedback_vi": "Hasta luego — Hẹn gặp lại",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q11",
+      "skill": "recognition",
+      "type": "choice",
+      "knowledge_ids": [
+        "y-tu"
+      ],
+      "prompt_vi": "Chọn nghĩa của: ¿Y tú?",
+      "accepted_answers": [
+        "Còn bạn?"
+      ],
+      "feedback_vi": "Còn bạn?",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q12",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "y-tu"
+      ],
+      "prompt_vi": "Nhập tiếng Tây Ban Nha: Còn bạn?",
+      "accepted_answers": [
+        "¿Y tú?"
+      ],
+      "feedback_vi": "¿Y tú? — Còn bạn?",
+      "media_id": null
+    },
+    {
+      "id": "es-02-q13",
+      "skill": "recall",
+      "type": "typed",
+      "knowledge_ids": [
+        "estoy-bien",
+        "gracias"
+      ],
+      "prompt_vi": "Trả lời “Tôi khỏe, cảm ơn”.",
+      "accepted_answers": [
+        "Estoy bien, gracias",
+        "Bien, gracias"
+      ],
+      "feedback_vi": "Một cách trả lời: Estoy bien, gracias. Các cách diễn đạt khác có thể đúng; gửi Coach nếu chưa có trong đáp án.",
+      "media_id": null
+    }
+  ]
+}

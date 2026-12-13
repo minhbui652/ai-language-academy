@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "pack_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "language_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal_vi": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved"
+      ]
+    },
+    "knowledge": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "english_bridge": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pronunciation": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ipa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "locale": {
+                "type": "string",
+                "minLength": 2
+              },
+              "note_vi": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ipa",
+              "locale"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "target",
+          "meaning_vi",
+          "english_bridge",
+          "pronunciation"
+        ]
+      }
+    },
+    "exercises": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skill": {
+            "enum": [
+              "recognition",
+              "recall",
+              "listening",
+              "production",
+              "delayed_recall",
+              "speaking_self_report"
+            ]
+          },
+          "type": {
+            "enum": [
+              "choice",
+              "typed",
+              "audio_choice",
+              "build",
+              "record_self"
+            ]
+          },
+          "knowledge_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "prompt_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accepted_answers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "uniqueItems": true
+          },
+          "feedback_vi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "media_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "skill",
+          "type",
+          "knowledge_ids",
+          "prompt_vi",
+          "accepted_answers",
+          "feedback_vi",
+          "media_id"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "pack_version",
+    "language_id",
+    "id",
+    "goal_vi",
+    "status",
+    "knowledge",
+    "exercises"
+  ]
+}

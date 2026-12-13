@@ -1,0 +1,9 @@
+PASS 7 lessons and schema validity
+PASS unique stable knowledge IDs
+PASS unique exercise IDs
+PASS knowledge references resolved
+PASS all IPA and locale present
+PASS choice options valid
+PASS budget 15 minutes, no new items on day 7
+PASS no scored listening without approved audio
+PASS no fake delayed recall

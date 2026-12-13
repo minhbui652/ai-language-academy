@@ -1,0 +1,478 @@
+{
+  "es-01": {
+    "day": 1,
+    "new_ids": [
+      "hola",
+      "gracias",
+      "por-favor",
+      "adios"
+    ],
+    "review_ids": [],
+    "scene_vi": "Gặp một người ở quầy lễ tân.",
+    "dialogue_es": "A: Hola.\nB: Hola.\nA: Gracias.\nB: Adiós.",
+    "grammar_vi": "Dùng hola để mở lời; gracias để cảm ơn; por favor khi yêu cầu.",
+    "speaking_task_vi": "Hãy tự chào, cảm ơn rồi tạm biệt.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-01-q01": {
+        "options": [
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn",
+          "Tạm biệt"
+        ],
+        "shuffle": true
+      },
+      "es-01-q03": {
+        "options": [
+          "Cảm ơn",
+          "Xin chào",
+          "Làm ơn",
+          "Tạm biệt"
+        ],
+        "shuffle": true
+      },
+      "es-01-q05": {
+        "options": [
+          "Làm ơn",
+          "Xin chào",
+          "Cảm ơn",
+          "Tạm biệt"
+        ],
+        "shuffle": true
+      },
+      "es-01-q07": {
+        "options": [
+          "Tạm biệt",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes",
+      "trayectos"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-02": {
+    "day": 2,
+    "new_ids": [
+      "buenos-dias",
+      "como-estas",
+      "estoy-bien",
+      "hasta-luego",
+      "y-tu"
+    ],
+    "review_ids": [
+      "hola",
+      "gracias"
+    ],
+    "scene_vi": "Gặp một người bạn vào buổi sáng.",
+    "dialogue_es": "A: Buenos días. ¿Cómo estás?\nB: Estoy bien, gracias. ¿Y tú?\nA: Estoy bien. Hasta luego.",
+    "grammar_vi": "¿Cómo estás? dùng với người quen; estoy bien là lời đáp.",
+    "speaking_task_vi": "Tự hỏi thăm rồi đáp lại, không nhìn mẫu.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-02-q03": {
+        "options": [
+          "Chào buổi sáng",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-02-q05": {
+        "options": [
+          "Bạn khỏe không?",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-02-q07": {
+        "options": [
+          "Tôi khỏe",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-02-q09": {
+        "options": [
+          "Hẹn gặp lại",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-02-q11": {
+        "options": [
+          "Còn bạn?",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes",
+      "trayectos"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-03": {
+    "day": 3,
+    "new_ids": [
+      "me-llamo",
+      "como-te-llamas",
+      "soy-de",
+      "de-donde-eres",
+      "mucho-gusto"
+    ],
+    "review_ids": [
+      "buenos-dias",
+      "como-estas"
+    ],
+    "scene_vi": "Gặp một người bạn mới.",
+    "dialogue_es": "A: Hola. ¿Cómo te llamas?\nB: Me llamo Ana. ¿De dónde eres?\nA: Soy de Vietnam. Mucho gusto.",
+    "grammar_vi": "Me llamo + tên; soy de + nơi xuất xứ.",
+    "speaking_task_vi": "Tự giới thiệu tên, quê quán và hỏi tên người đối diện.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-03-q03": {
+        "options": [
+          "Tôi tên là",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-03-q05": {
+        "options": [
+          "Bạn tên gì?",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-03-q07": {
+        "options": [
+          "Tôi đến từ",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-03-q09": {
+        "options": [
+          "Bạn đến từ đâu?",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-03-q11": {
+        "options": [
+          "Rất vui được gặp bạn",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes",
+      "trayectos"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-04": {
+    "day": 4,
+    "new_ids": [
+      "quiero",
+      "agua",
+      "cafe",
+      "beber",
+      "necesito"
+    ],
+    "review_ids": [
+      "me-llamo",
+      "como-te-llamas"
+    ],
+    "scene_vi": "Gọi đồ uống ở quán.",
+    "dialogue_es": "A: Hola. Quiero agua, por favor.\nB: ¿Café?\nA: No, gracias. Quiero beber agua.",
+    "grammar_vi": "Quiero/necesito + danh từ; quiero + động từ nguyên mẫu.",
+    "speaking_task_vi": "Tự yêu cầu nước rồi đổi thành cà phê.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-04-q03": {
+        "options": [
+          "Tôi muốn",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-04-q05": {
+        "options": [
+          "Nước",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-04-q07": {
+        "options": [
+          "Cà phê",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-04-q09": {
+        "options": [
+          "Uống",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-04-q11": {
+        "options": [
+          "Tôi cần",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-05": {
+    "day": 5,
+    "new_ids": [
+      "me-gusta",
+      "no-me-gusta",
+      "te",
+      "viajar"
+    ],
+    "review_ids": [
+      "quiero",
+      "agua"
+    ],
+    "scene_vi": "Trò chuyện về đồ uống và hoạt động.",
+    "dialogue_es": "A: Me gusta el café.\nB: No me gusta el café. Me gusta el té.\nA: Me gusta viajar.",
+    "grammar_vi": "Me gusta + danh từ số ít có mạo từ hoặc động từ nguyên mẫu.",
+    "speaking_task_vi": "Nói một điều thích và một điều không thích.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-05-q03": {
+        "options": [
+          "Tôi thích",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-05-q05": {
+        "options": [
+          "Tôi không thích",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-05-q07": {
+        "options": [
+          "Trà",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-05-q09": {
+        "options": [
+          "Đi du lịch",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-06": {
+    "day": 6,
+    "new_ids": [
+      "no-entiendo",
+      "puedes-repetir",
+      "mas-despacio",
+      "hablo"
+    ],
+    "review_ids": [
+      "me-gusta",
+      "no-me-gusta"
+    ],
+    "scene_vi": "Khi đối phương nói quá nhanh.",
+    "dialogue_es": "A: ¿De dónde eres?\nB: No entiendo. ¿Puedes repetir? Más despacio, por favor.\nA: ¿De dónde eres?\nB: Soy de Vietnam.",
+    "grammar_vi": "Dùng no entiendo rồi yêu cầu nhắc lại; puedes là cách nói thân mật.",
+    "speaking_task_vi": "Tự yêu cầu nhắc lại và nói chậm hơn.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {
+      "es-06-q03": {
+        "options": [
+          "Tôi không hiểu",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-06-q05": {
+        "options": [
+          "Bạn có thể nhắc lại không?",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-06-q07": {
+        "options": [
+          "Chậm hơn",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      },
+      "es-06-q09": {
+        "options": [
+          "Tôi nói",
+          "Xin chào",
+          "Cảm ơn",
+          "Làm ơn"
+        ],
+        "shuffle": true
+      }
+    },
+    "source_ids": [
+      "cefr",
+      "cervantes",
+      "trayectos"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  },
+  "es-07": {
+    "day": 7,
+    "new_ids": [],
+    "review_ids": [
+      "hola",
+      "gracias",
+      "como-estas",
+      "soy-de",
+      "no-entiendo",
+      "hasta-luego"
+    ],
+    "scene_vi": "Gặp người mới ở quán cà phê.",
+    "dialogue_es": "Không hiện hội thoại mẫu trước kiểm tra.",
+    "grammar_vi": "Không thêm từ mới; đánh giá độc lập các mục đã học.",
+    "speaking_task_vi": "Chào hỏi, tự giới thiệu, gọi đồ uống, yêu cầu nói chậm.",
+    "speaking_assessment": "self_report_only",
+    "pronunciation_provider": "device_tts_optional",
+    "listening_scored": false,
+    "exercise_ui": {},
+    "source_ids": [
+      "cefr",
+      "cervantes"
+    ],
+    "minutes": {
+      "review": 3,
+      "input": 4,
+      "language_focus": 2,
+      "production": 4,
+      "exit_assessment": 2
+    }
+  }
+}

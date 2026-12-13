@@ -1,0 +1,30 @@
+{
+  "status": "candidate_only",
+  "notes": "Chưa nghe kiểm định, chưa xác minh giọng Mỹ Latinh. Không publish mặc định.",
+  "candidates": [
+    {
+      "text": "Hola",
+      "source": "https://commons.wikimedia.org/wiki/File:Hola.ogg",
+      "credit": "Orgullomoore (uploader; kiểm tác giả trước publish)",
+      "license": "CC BY-SA 3.0",
+      "accent": "unknown",
+      "status": "pending"
+    },
+    {
+      "text": "Gracias",
+      "source": "https://commons.wikimedia.org/wiki/File:Gracias_(espa%C3%B1ol).ogg",
+      "credit": "Poniol",
+      "license": "CC BY-SA 3.0",
+      "accent": "unknown",
+      "status": "pending"
+    },
+    {
+      "text": "Buenos días.",
+      "source": "https://tatoeba.org/en/sentences/show/2258235",
+      "credit": null,
+      "license": null,
+      "accent": "unknown",
+      "status": "pending_audio_metadata"
+    }
+  ]
+}
