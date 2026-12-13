@@ -1,0 +1,23 @@
+name: Check public FSI Spanish catalogue
+on:
+  push:
+    branches: [build/fsi-library]
+permissions:
+  contents: read
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find official course filenames at public archives
+        run: |
+          python - <<'PY'
+          from urllib.request import urlopen
+          import re
+          for url in ['https://fsi-languages.yojik.eu/languages/FSI/fsi-spanish.html','https://fsi-languages.yojik.eu/languages/FSI/Spanish/','https://www.livelingua.com/course/fsi/spanish_basic_course']:
+            try:
+              html=urlopen(url,timeout=15).read().decode('utf8','ignore')
+              print('::notice::',url,len(html))
+              for link in re.findall(r'href=["\x27]([^"\x27]+)',html):
+                if 'pdf' in link.lower() or 'basic' in link.lower() and not link.endswith('mp3'): print('::notice::',link[:250])
+            except Exception as e: print('::warning::',url,str(e))
+          PY
